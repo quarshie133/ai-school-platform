@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=1440">
+  <title>Admin · Students: loading, empty and error · AIS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="screen-label"><span><b>Admin</b>Students: loading, empty and error</span><span>Concept design</span></div>
+<div class="app">
+  <aside class="side">
+    <p class="school">American International School, Ghana</p>
+    <nav class="nav" aria-label="Main">
+      <a href="admin-02-dashboard.html">Dashboard</a>
+      <a href="admin-03-students.html" aria-current="page">Students</a>
+      <a href="admin-05-admissions.html">Admissions</a>
+      <a href="admin-06-staff.html">Staff</a>
+      <a href="admin-08-classes.html">Classes</a>
+      <a href="admin-09-fee-structure.html">Fees</a>
+      <a href="admin-12-report-card.html">Results</a>
+      <a href="admin-13-timetable.html">Timetable</a>
+      <a href="admin-14-announcements.html">Announcements</a>
+      <a href="admin-15-settings.html">Settings</a>
+    </nav>
+    <div class="me"><p>Mr. Samuel Nii Laryea</p><p class="label">Headteacher</p></div>
+  </aside>
+  <main class="main">
+    <header class="head">
+      <div><p class="soft">364 students in 14 classes</p><h1>Students</h1></div>
+      <a class="btn" href="admin-05-admissions.html">Add student</a>
+    </header>
+
+    <section><h3 style="margin-bottom:12px">Loading</h3>
+      <div class="panel" aria-busy="true"><table class="table"><thead><tr><th>Student</th><th>Class</th><th>Guardian</th><th class="num">Present, last 30 days</th><th>Second Term fees</th><th class="num">Balance, GH₵</th></tr></thead><tbody><tr><td><span class="bone" style="width:148px"></span></td><td><span class="bone" style="width:64px"></span></td><td><span class="bone" style="width:180px"></span></td><td><span class="bone" style="width:72px;margin-left:auto"></span></td><td><span class="bone" style="width:88px"></span></td><td><span class="bone" style="width:64px;margin-left:auto"></span></td></tr><tr><td><span class="bone" style="width:120px"></span></td><td><span class="bone" style="width:64px"></span></td><td><span class="bone" style="width:152px"></span></td><td><span class="bone" style="width:72px;margin-left:auto"></span></td><td><span class="bone" style="width:88px"></span></td><td><span class="bone" style="width:64px;margin-left:auto"></span></td></tr><tr><td><span class="bone" style="width:168px"></span></td><td><span class="bone" style="width:64px"></span></td><td><span class="bone" style="width:196px"></span></td><td><span class="bone" style="width:72px;margin-left:auto"></span></td><td><span class="bone" style="width:88px"></span></td><td><span class="bone" style="width:64px;margin-left:auto"></span></td></tr><tr><td><span class="bone" style="width:136px"></span></td><td><span class="bone" style="width:64px"></span></td><td><span class="bone" style="width:164px"></span></td><td><span class="bone" style="width:72px;margin-left:auto"></span></td><td><span class="bone" style="width:88px"></span></td><td><span class="bone" style="width:64px;margin-left:auto"></span></td></tr></tbody></table></div></section>
+    <section><h3 style="margin-bottom:12px">Nothing found</h3>
+      <div class="panel state"><h2>No student matches “Abena Sarpomaa”</h2><p class="soft">Check the spelling, or search by admission number or guardian’s phone.</p><a class="btn quiet small" href="#">Clear search</a></div></section>
+    <section><h3 style="margin-bottom:12px">Could not load</h3>
+      <div class="panel state"><h2><span class="dot owed"></span>The student list did not load</h2><p class="soft">Check the internet connection, then try again. Nothing has been lost.</p><a class="btn small" href="#">Try again</a></div></section>
+  </main>
+</div>
+</body>
+</html>

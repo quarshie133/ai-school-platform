@@ -1,0 +1,1591 @@
+{
+"levels": [
+[
+"Pre-school",
+1000,
+150,
+1150
+],
+[
+"Elementary",
+1350,
+200,
+1550
+],
+[
+"Middle School",
+1650,
+250,
+1900
+],
+[
+"High School",
+2000,
+300,
+2300
+]
+],
+"classes": [
+[
+"Pre-K2",
+14,
+13,
+1,
+16100,
+14950,
+1150,
+2
+],
+[
+"Pre-K3",
+18,
+17,
+1,
+20700,
+18400,
+2300,
+3
+],
+[
+"Pre-K4",
+20,
+19,
+1,
+23000,
+20300,
+2700,
+4
+],
+[
+"Kindergarten",
+24,
+22,
+2,
+37200,
+33450,
+3750,
+6
+],
+[
+"1st Grade",
+26,
+25,
+1,
+40300,
+36050,
+4250,
+7
+],
+[
+"2nd Grade",
+28,
+27,
+1,
+43400,
+37800,
+5600,
+8
+],
+[
+"3rd Grade",
+29,
+28,
+1,
+44950,
+40050,
+4900,
+7
+],
+[
+"4th Grade",
+31,
+30,
+1,
+48050,
+40700,
+7350,
+10
+],
+[
+"5th Grade",
+28,
+26,
+2,
+43400,
+37950,
+5450,
+8
+],
+[
+"6th Grade",
+25,
+25,
+0,
+47500,
+41300,
+6200,
+8
+],
+[
+"7th Grade",
+24,
+22,
+2,
+45600,
+38700,
+6900,
+8
+],
+[
+"8th Grade",
+24,
+23,
+1,
+45600,
+36950,
+8650,
+9
+],
+[
+"9th Grade",
+21,
+20,
+1,
+48300,
+42700,
+5600,
+6
+],
+[
+"10th Grade",
+18,
+17,
+1,
+41400,
+38100,
+3300,
+4
+],
+[
+"11th Grade",
+17,
+17,
+0,
+39100,
+36700,
+2400,
+3
+],
+[
+"12th Grade",
+17,
+16,
+1,
+39100,
+36800,
+2300,
+3
+]
+],
+"teachers": [
+[
+"Pre-K2",
+"Mrs. Gladys Ofori"
+],
+[
+"Pre-K3",
+"Ms. Patience Adzo Kumah"
+],
+[
+"Pre-K4",
+"Mrs. Salamatu Fuseini"
+],
+[
+"Kindergarten",
+"Ms. Rebecca Naa Odoi"
+],
+[
+"1st Grade",
+"Mrs. Victoria Asamoah"
+],
+[
+"2nd Grade",
+"Mr. Isaac Donkor"
+],
+[
+"3rd Grade",
+"Mrs. Hannah Boakye"
+],
+[
+"4th Grade",
+"Ms. Abena Serwaa Owusu"
+],
+[
+"5th Grade",
+"Mr. Felix Kwabena Sarfo"
+],
+[
+"6th Grade",
+"Mrs. Regina Ampofo"
+],
+[
+"7th Grade",
+"Mr. Ibrahim Yakubu"
+],
+[
+"8th Grade",
+"Mr. Selorm Agbeko"
+],
+[
+"9th Grade",
+"Mrs. Gifty Amankwah"
+],
+[
+"10th Grade",
+"Ms. Yayra Tsikata"
+],
+[
+"11th Grade",
+"Mr. Emmanuel Kwofie"
+],
+[
+"12th Grade",
+"Mrs. Josephine Adu-Poku"
+]
+],
+"methods": [
+[
+"MoMo",
+278500
+],
+[
+"Bank",
+142000
+],
+[
+"Cash",
+88400
+],
+[
+"Card",
+42000
+]
+],
+"debtors": [
+[
+"Nana Yaw Asiedu",
+"7th Grade",
+1900,
+0,
+1900
+],
+[
+"Edem Kpodo",
+"8th Grade",
+1900,
+0,
+1900
+],
+[
+"Naa Korkor Lamptey",
+"7th Grade",
+1900,
+200,
+1700
+],
+[
+"Yaa Asantewaa Badu",
+"5th Grade",
+1550,
+0,
+1550
+],
+[
+"Fuseini Alhassan",
+"2nd Grade",
+1550,
+150,
+1400
+],
+[
+"Esinam Dzokoto",
+"9th Grade",
+2300,
+1000,
+1300
+],
+[
+"Kwabena Amoah",
+"4th Grade",
+1550,
+300,
+1250
+],
+[
+"Nii Armah Sowah",
+"1st Grade",
+1550,
+300,
+1250
+]
+],
+"payments": [
+[
+"AIS-R-0638",
+"7:36 am",
+"Ama Frimpong",
+"4th Grade",
+"Cash",
+500
+],
+[
+"AIS-R-0639",
+"8:10 am",
+"Kwesi Ansah",
+"2nd Grade",
+"MoMo",
+700
+],
+[
+"AIS-R-0640",
+"8:52 am",
+"Rahinatu Iddrisu",
+"7th Grade",
+"Bank",
+1900
+],
+[
+"AIS-R-0641",
+"9:35 am",
+"Dela Agbenyega",
+"Kindergarten",
+"MoMo",
+450
+],
+[
+"AIS-R-0642",
+"10:20 am",
+"Maame Esi Quansah",
+"9th Grade",
+"Card",
+1000
+],
+[
+"AIS-R-0643",
+"11:48 am",
+"Kojo Antwi-Danso",
+"5th Grade",
+"Cash",
+300
+],
+[
+"AIS-R-0644",
+"1:15 pm",
+"Adjoa Nyarko",
+"6th Grade",
+"MoMo",
+650
+],
+[
+"AIS-R-0645",
+"2:05 pm",
+"Kofi Frimpong",
+"8th Grade",
+"MoMo",
+600
+]
+],
+"students": [
+[
+"AIS/2017/0082",
+"Kofi Frimpong",
+"8th Grade",
+"Mrs. Akosua Frimpong",
+"024 000 0142",
+28,
+300
+],
+[
+"AIS/2019/0118",
+"Adjoa Nyarko",
+"6th Grade",
+"Mr. Prince Nyarko",
+"024 000 0171",
+29,
+0
+],
+[
+"AIS/2019/0131",
+"Kojo Antwi-Danso",
+"5th Grade",
+"Mrs. Linda Antwi-Danso",
+"055 000 0139",
+28,
+450
+],
+[
+"AIS/2016/0064",
+"Maame Esi Quansah",
+"9th Grade",
+"Mr. Ebo Quansah",
+"024 000 0155",
+30,
+0
+],
+[
+"AIS/2023/0211",
+"Dela Agbenyega",
+"Kindergarten",
+"Mrs. Edith Agbenyega",
+"055 000 0127",
+26,
+400
+],
+[
+"AIS/2018/0097",
+"Rahinatu Iddrisu",
+"7th Grade",
+"Hajia Memuna Iddrisu",
+"024 000 0163",
+30,
+0
+],
+[
+"AIS/2022/0189",
+"Kwesi Ansah",
+"2nd Grade",
+"Mr. Joseph Ansah",
+"055 000 0118",
+27,
+700
+],
+[
+"AIS/2020/0147",
+"Ama Frimpong",
+"4th Grade",
+"Mrs. Akosua Frimpong",
+"024 000 0142",
+29,
+250
+],
+[
+"AIS/2024/0236",
+"Zainab Mohammed",
+"Pre-K4",
+"Mrs. Amina Mohammed",
+"055 000 0205",
+27,
+0
+],
+[
+"AIS/2018/0103",
+"Nana Yaw Asiedu",
+"7th Grade",
+"Mr. Kwaku Asiedu",
+"055 000 0184",
+22,
+1900
+],
+[
+"AIS/2017/0088",
+"Edem Kpodo",
+"8th Grade",
+"Mrs. Mawusi Kpodo",
+"024 000 0196",
+24,
+1900
+],
+[
+"AIS/2026/0268",
+"Nhyira Osei-Tutu",
+"Pre-K2",
+"Mrs. Abigail Osei-Tutu",
+"024 000 0213",
+25,
+575
+]
+],
+"activity": [
+[
+"2:05 pm",
+"Kofi Frimpong, 8th Grade: GH₵ 600.00 received by MoMo",
+"Mrs. Akosua Frimpong"
+],
+[
+"1:15 pm",
+"Adjoa Nyarko, 6th Grade: GH₵ 650.00 received by MoMo",
+"Mr. Prince Nyarko"
+],
+[
+"12:40 pm",
+"Ghana Day SMS sent to all guardians",
+"Mr. Samuel Nii Laryea"
+],
+[
+"11:20 am",
+"New application: Nana Akua Sarpong, Kindergarten",
+"Admissions"
+],
+[
+"8:05 am",
+"4th Grade attendance taken: 30 of 31 present",
+"Ms. Abena Serwaa Owusu"
+]
+],
+"days": [
+[
+"Dec",
+"17–18 Dec",
+"–",
+"–",
+"–",
+344,
+331,
+675
+],
+[
+1,
+"12–15 Jan",
+"–",
+337,
+341,
+343,
+339,
+1360
+],
+[
+2,
+"18–22 Jan",
+342,
+346,
+347,
+344,
+340,
+1719
+],
+[
+3,
+"25–29 Jan",
+343,
+348,
+345,
+346,
+342,
+1724
+],
+[
+4,
+"1–4 Feb",
+339,
+342,
+347,
+350,
+"–",
+1378
+],
+[
+5,
+"8–12 Feb",
+346,
+349,
+351,
+347,
+343,
+1736
+],
+[
+6,
+"15–19 Feb",
+347,
+350,
+353,
+349,
+347,
+1746
+]
+],
+"ama": [
+[
+"English Language Arts",
+90,
+92,
+91,
+"A-"
+],
+[
+"Mathematics",
+84,
+88,
+86,
+"B"
+],
+[
+"Science",
+88,
+88,
+88,
+"B+"
+],
+[
+"Social Studies",
+91,
+93,
+92,
+"A-"
+],
+[
+"Bible",
+92,
+94,
+93,
+"A"
+],
+[
+"Art",
+91,
+89,
+90,
+"A-"
+],
+[
+"Technology",
+82,
+86,
+84,
+"B"
+],
+[
+"French",
+80,
+82,
+81,
+"B-"
+]
+],
+"kofi": [
+[
+"English Language Arts",
+83,
+85,
+84,
+"B"
+],
+[
+"Mathematics",
+91,
+95,
+93,
+"A"
+],
+[
+"Science",
+91,
+91,
+91,
+"A-"
+],
+[
+"Social Studies",
+84,
+86,
+85,
+"B"
+],
+[
+"Technology",
+93,
+95,
+94,
+"A"
+],
+[
+"Bible",
+87,
+85,
+86,
+"B"
+],
+[
+"Art",
+80,
+84,
+82,
+"B-"
+],
+[
+"Physical Education",
+87,
+89,
+88,
+"B+"
+],
+[
+"French",
+78,
+80,
+79,
+"C+"
+]
+],
+"news": [
+[
+"19 Feb 2027",
+"Ghana Day",
+"We celebrate Ghana Day on Friday 5 March. Students may wear traditional dress. School is closed on Monday 8 March."
+],
+[
+"17 Feb 2027",
+"IB assessments",
+"Midsemester assessments for 11th and 12th Grade IB students run from 1 to 11 March."
+],
+[
+"15 Feb 2027",
+"Semester 2 fees",
+"Please clear all balances by Friday 19 March."
+]
+],
+"register": [
+[
+"Kwabena Amoah",
+86,
+83,
+86,
+86,
+85,
+82,
+82,
+83,
+673,
+"84.1",
+"B"
+],
+[
+"Nana Ama Ansong",
+82,
+82,
+87,
+85,
+85,
+86,
+86,
+87,
+680,
+"85.0",
+"B"
+],
+[
+"Yaw Appiah-Kubi",
+73,
+76,
+74,
+73,
+73,
+76,
+79,
+80,
+604,
+"75.5",
+"C"
+],
+[
+"Selasi Avornyo",
+93,
+92,
+87,
+92,
+90,
+91,
+92,
+93,
+730,
+"91.3",
+"A-"
+],
+[
+"Abdul-Rahman Baba",
+86,
+82,
+86,
+81,
+88,
+85,
+81,
+81,
+670,
+"83.8",
+"B"
+],
+[
+"Akua Baidoo",
+68,
+74,
+68,
+71,
+66,
+73,
+70,
+69,
+559,
+"69.9",
+"C-"
+],
+[
+"Papa Kwesi Blankson",
+84,
+86,
+80,
+83,
+80,
+84,
+81,
+82,
+660,
+"82.5",
+"B"
+],
+[
+"Efe Dogbe",
+72,
+67,
+70,
+72,
+69,
+70,
+71,
+74,
+565,
+"70.6",
+"C-"
+],
+[
+"Kwadwo Fosu",
+76,
+72,
+73,
+76,
+71,
+74,
+72,
+70,
+584,
+"73.0",
+"C"
+],
+[
+"Ama Frimpong",
+91,
+86,
+88,
+92,
+93,
+90,
+84,
+81,
+705,
+"88.1",
+"B+"
+],
+[
+"Elinam Gakpo",
+75,
+76,
+70,
+73,
+70,
+77,
+72,
+73,
+586,
+"73.3",
+"C"
+],
+[
+"Naa Dei Hammond",
+70,
+77,
+75,
+70,
+71,
+71,
+77,
+77,
+588,
+"73.5",
+"C"
+],
+[
+"Fatima Issah",
+86,
+90,
+89,
+92,
+89,
+89,
+86,
+91,
+712,
+"89.0",
+"B+"
+],
+[
+"Kobina Jackson",
+84,
+88,
+87,
+84,
+85,
+82,
+84,
+85,
+679,
+"84.9",
+"B"
+],
+[
+"Adwoa Kissi",
+70,
+73,
+74,
+67,
+68,
+68,
+73,
+67,
+560,
+"70.0",
+"C-"
+],
+[
+"Senam Klutse",
+66,
+70,
+73,
+70,
+68,
+72,
+71,
+68,
+558,
+"69.8",
+"C-"
+],
+[
+"Nii Ayi Kotey",
+83,
+80,
+85,
+85,
+80,
+82,
+84,
+82,
+661,
+"82.6",
+"B"
+],
+[
+"Afua Larbi",
+73,
+73,
+71,
+70,
+72,
+77,
+76,
+75,
+587,
+"73.4",
+"C"
+],
+[
+"Kwaku Manu",
+83,
+75,
+77,
+76,
+79,
+82,
+80,
+81,
+633,
+"79.1",
+"C+"
+],
+[
+"Araba Mensah",
+93,
+89,
+88,
+90,
+90,
+92,
+91,
+88,
+721,
+"90.1",
+"A-"
+],
+[
+"Mawuli Nutsugah",
+84,
+88,
+83,
+84,
+81,
+81,
+81,
+82,
+664,
+"83.0",
+"B"
+],
+[
+"Yaa Obeng",
+86,
+82,
+81,
+86,
+84,
+84,
+86,
+85,
+674,
+"84.3",
+"B"
+],
+[
+"Kwame Ofosu",
+77,
+76,
+79,
+77,
+73,
+79,
+75,
+73,
+609,
+"76.1",
+"C"
+],
+[
+"Serwaa Opoku",
+83,
+84,
+90,
+84,
+89,
+87,
+84,
+88,
+689,
+"86.1",
+"B"
+],
+[
+"Hakeem Osman",
+75,
+80,
+79,
+78,
+75,
+79,
+77,
+81,
+624,
+"78.0",
+"C+"
+],
+[
+"Esi Otoo",
+84,
+79,
+82,
+79,
+79,
+79,
+79,
+83,
+644,
+"80.5",
+"B-"
+],
+[
+"Kofi Owusu-Ansah",
+77,
+81,
+81,
+79,
+77,
+79,
+82,
+83,
+639,
+"79.9",
+"B-"
+],
+[
+"Abena Quaye",
+85,
+83,
+85,
+82,
+88,
+87,
+81,
+82,
+673,
+"84.1",
+"B"
+],
+[
+"Nana Kojo Sam",
+77,
+78,
+79,
+81,
+79,
+79,
+74,
+76,
+623,
+"77.9",
+"C+"
+],
+[
+"Rashida Seidu",
+81,
+81,
+75,
+80,
+74,
+74,
+76,
+77,
+618,
+"77.3",
+"C+"
+],
+[
+"Edinam Tamakloe",
+80,
+79,
+79,
+80,
+81,
+81,
+83,
+84,
+647,
+"80.9",
+"B-"
+]
+],
+"maths": [
+[
+"Kwabena Amoah",
+17,
+16,
+13,
+12,
+58
+],
+[
+"Nana Ama Ansong",
+16,
+17,
+12,
+13,
+58
+],
+[
+"Yaw Appiah-Kubi",
+15,
+16,
+11,
+12,
+54
+],
+[
+"Selasi Avornyo",
+19,
+18,
+14,
+14,
+65
+],
+[
+"Abdul-Rahman Baba",
+16,
+17,
+12,
+13,
+58
+],
+[
+"Akua Baidoo",
+15,
+15,
+11,
+11,
+52
+],
+[
+"Papa Kwesi Blankson",
+18,
+17,
+13,
+13,
+61
+],
+[
+"Efe Dogbe",
+13,
+14,
+10,
+10,
+47
+],
+[
+"Kwadwo Fosu",
+15,
+15,
+10,
+11,
+51
+],
+[
+"Ama Frimpong",
+18,
+17,
+13,
+13,
+61
+],
+[
+"Elinam Gakpo",
+15,
+16,
+11,
+12,
+54
+],
+[
+"Naa Dei Hammond",
+16,
+16,
+11,
+12,
+55
+]
+],
+"subjects": [
+[
+"English Language Arts",
+"Ms. Abena Serwaa Owusu",
+7
+],
+[
+"Mathematics",
+"Ms. Abena Serwaa Owusu",
+7
+],
+[
+"Science",
+"Ms. Abena Serwaa Owusu",
+4
+],
+[
+"Social Studies",
+"Ms. Abena Serwaa Owusu",
+3
+],
+[
+"Bible",
+"Ms. Abena Serwaa Owusu",
+2
+],
+[
+"Art",
+"Mr. Kwabena Osei",
+2
+],
+[
+"Technology",
+"Mr. Paa Kwesi Eshun",
+2
+],
+[
+"French",
+"Mrs. Afia Konadu",
+3
+]
+],
+"timetable": [
+[
+"8:00–9:00",
+"ELA",
+"Math",
+"ELA",
+"Math",
+"ELA"
+],
+[
+"9:00–10:00",
+"Math",
+"ELA",
+"Math",
+"ELA",
+"Math"
+],
+[
+"10:30–11:30",
+"Science",
+"Technology",
+"Science",
+"Science",
+"Bible"
+],
+[
+"11:30–12:30",
+"Social Studies",
+"Bible",
+"French",
+"Social Studies",
+"ELA"
+],
+[
+"1:15–2:15",
+"French",
+"ELA",
+"Math",
+"Technology",
+"Science"
+],
+[
+"2:15–3:00",
+"Art",
+"Social Studies",
+"Art",
+"French",
+"Math"
+]
+],
+"staff": [
+[
+"AIS/S/003",
+"Mr. Samuel Nii Laryea",
+"Head of School",
+"Whole school",
+"024 000 0108",
+"In"
+],
+[
+"AIS/S/005",
+"Mr. Daniel Tetteh Quaye",
+"Head of Finance",
+"Finance office",
+"055 000 0112",
+"In"
+],
+[
+"AIS/S/014",
+"Ms. Abena Serwaa Owusu",
+"Homeroom teacher",
+"4th Grade",
+"024 000 0121",
+"In"
+],
+[
+"AIS/S/009",
+"Mr. Isaac Donkor",
+"Homeroom teacher",
+"2nd Grade",
+"055 000 0124",
+"On leave"
+],
+[
+"AIS/S/017",
+"Mr. Selorm Agbeko",
+"Homeroom teacher",
+"8th Grade",
+"024 000 0128",
+"In"
+],
+[
+"AIS/S/011",
+"Mrs. Gifty Amankwah",
+"Homeroom teacher",
+"9th Grade",
+"055 000 0133",
+"In"
+],
+[
+"AIS/S/021",
+"Mr. Paa Kwesi Eshun",
+"Subject teacher",
+"Technology",
+"024 000 0137",
+"In"
+],
+[
+"AIS/S/022",
+"Mrs. Afia Konadu",
+"Subject teacher",
+"French",
+"055 000 0145",
+"In"
+],
+[
+"AIS/S/024",
+"Mr. Kwabena Osei",
+"Subject teacher",
+"Art",
+"024 000 0149",
+"In"
+],
+[
+"AIS/S/002",
+"Mrs. Gladys Ofori",
+"Homeroom teacher",
+"Pre-K2",
+"055 000 0153",
+"In"
+],
+[
+"AIS/S/029",
+"Ms. Joyce Lamptey",
+"School nurse",
+"Whole school",
+"024 000 0158",
+"In"
+],
+[
+"AIS/S/031",
+"Mr. Alhassan Yakubu",
+"Gate and security",
+"Whole school",
+"055 000 0166",
+"In"
+]
+],
+"sms": [
+[
+"19 Feb, 12:40 pm",
+"Ghana Day",
+"All guardians",
+298,
+294
+],
+[
+"17 Feb, 9:15 am",
+"IB assessments",
+"11th and 12th Grade guardians",
+34,
+34
+],
+[
+"15 Feb, 8:30 am",
+"Semester 2 fees",
+"Guardians with a balance",
+104,
+102
+]
+],
+"scale": [
+[
+"A+",
+"97–100",
+"4.00"
+],
+[
+"A",
+"93–96",
+"4.00"
+],
+[
+"A-",
+"90–92",
+"3.70"
+],
+[
+"B+",
+"87–89",
+"3.35"
+],
+[
+"B",
+"83–86",
+"3.00"
+],
+[
+"B-",
+"80–82",
+"2.70"
+],
+[
+"C+",
+"77–79",
+"2.35"
+],
+[
+"C",
+"73–76",
+"2.00"
+],
+[
+"C-",
+"70–72",
+"1.70"
+],
+[
+"D+",
+"67–69",
+"1.35"
+],
+[
+"D",
+"63–66",
+"1.00"
+],
+[
+"D-",
+"60–62",
+"0.70"
+],
+[
+"F",
+"0–59",
+"0.00"
+]
+],
+"terms": [
+[
+"Semester 1",
+"Quarter 1",
+"Mon 10 August 2026",
+"Wed 14 October 2026",
+46
+],
+[
+"Semester 1",
+"Quarter 2",
+"Mon 19 October 2026",
+"Fri 18 December 2026",
+41
+],
+[
+"Semester 2",
+"Quarter 3",
+"Tue 12 January 2027",
+"Fri 19 March 2027",
+45
+],
+[
+"Semester 2",
+"Quarter 4",
+"Mon 22 March 2027",
+"Thu 3 June 2027",
+45
+]
+]
+}

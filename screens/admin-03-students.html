@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=1440">
+  <title>Admin · Students · AIS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="screen-label"><span><b>Admin</b>Students</span><span>Concept design</span></div>
+<div class="app">
+  <aside class="side">
+    <p class="school">American International School, Ghana</p>
+    <nav class="nav" aria-label="Main">
+      <a href="admin-02-dashboard.html">Dashboard</a>
+      <a href="admin-03-students.html" aria-current="page">Students</a>
+      <a href="admin-05-admissions.html">Admissions</a>
+      <a href="admin-06-staff.html">Staff</a>
+      <a href="admin-08-classes.html">Classes</a>
+      <a href="admin-09-fee-structure.html">Fees</a>
+      <a href="admin-12-report-card.html">Results</a>
+      <a href="admin-13-timetable.html">Timetable</a>
+      <a href="admin-14-announcements.html">Announcements</a>
+      <a href="admin-15-settings.html">Settings</a>
+    </nav>
+    <div class="me"><p>Mr. Samuel Nii Laryea</p><p class="label">Headteacher</p></div>
+  </aside>
+  <main class="main">
+    <header class="head">
+      <div><p class="soft">364 students in 14 classes</p><h1>Students</h1></div>
+      <a class="btn" href="admin-05-admissions.html">Add student</a>
+    </header>
+
+    <section style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;gap:16px;align-items:flex-end">
+      <label class="field grow"><span class="label">Search</span><input type="search" placeholder="Name, admission number or phone"></label>
+      <label class="field" style="width:200px"><span class="label">Class</span><select><option>All classes</option><option>Creche</option><option>Nursery 1</option><option>Nursery 2</option><option>KG 1</option><option>KG 2</option><option>Basic 1</option><option>Basic 2</option><option>Basic 3</option><option>Basic 4</option><option>Basic 5</option><option>Basic 6</option><option>JHS 1</option><option>JHS 2</option><option>JHS 3</option></select></label>
+      <div class="field"><span class="label">Fees</span><div class="seg"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Owing</button><button type="button" aria-pressed="false">Paid</button></div></div>
+    </div>
+      <div class="panel">
+        <table class="table">
+          <thead><tr><th>Student</th><th>Class</th><th>Guardian</th><th class="num">Present, last 30 days</th><th>Second Term fees</th><th class="num">Balance, GH₵</th></tr></thead>
+          <tbody>
+          <tr><td><a href="#">Kofi Frimpong</a><small>AIS/2017/0082</small></td><td>JHS 2</td><td>Mrs. Akosua Frimpong<small>024 000 0142</small></td><td class="num">28 of 30</td><td><span class="dot part"></span>Part paid</td><td class="num">300.00</td></tr>
+          <tr><td><a href="#">Adjoa Nyarko</a><small>AIS/2019/0118</small></td><td>Basic 6</td><td>Mr. Prince Nyarko<small>024 000 0171</small></td><td class="num">29 of 30</td><td><span class="dot "></span>Paid</td><td class="num">0.00</td></tr>
+          <tr><td><a href="#">Kojo Antwi-Danso</a><small>AIS/2019/0131</small></td><td>Basic 5</td><td>Mrs. Linda Antwi-Danso<small>055 000 0139</small></td><td class="num">28 of 30</td><td><span class="dot part"></span>Part paid</td><td class="num">450.00</td></tr>
+          <tr><td><a href="#">Maame Esi Quansah</a><small>AIS/2016/0064</small></td><td>JHS 3</td><td>Mr. Ebo Quansah<small>024 000 0155</small></td><td class="num">30 of 30</td><td><span class="dot "></span>Paid</td><td class="num">0.00</td></tr>
+          <tr><td><a href="#">Dela Agbenyega</a><small>AIS/2023/0211</small></td><td>KG 1</td><td>Mrs. Edith Agbenyega<small>055 000 0127</small></td><td class="num">26 of 30</td><td><span class="dot part"></span>Part paid</td><td class="num">400.00</td></tr>
+          <tr><td><a href="#">Rahinatu Iddrisu</a><small>AIS/2018/0097</small></td><td>JHS 1</td><td>Hajia Memuna Iddrisu<small>024 000 0163</small></td><td class="num">30 of 30</td><td><span class="dot "></span>Paid</td><td class="num">0.00</td></tr>
+          <tr><td><a href="#">Kwesi Ansah</a><small>AIS/2022/0189</small></td><td>Basic 2</td><td>Mr. Joseph Ansah<small>055 000 0118</small></td><td class="num">27 of 30</td><td><span class="dot part"></span>Part paid</td><td class="num">700.00</td></tr>
+          <tr><td><a href="admin-04-student-profile.html">Ama Frimpong</a><small>AIS/2020/0147</small></td><td>Basic 4</td><td>Mrs. Akosua Frimpong<small>024 000 0142</small></td><td class="num">29 of 30</td><td><span class="dot part"></span>Part paid</td><td class="num">250.00</td></tr>
+          <tr><td><a href="#">Zainab Mohammed</a><small>AIS/2024/0236</small></td><td>Nursery 2</td><td>Mrs. Amina Mohammed<small>055 000 0205</small></td><td class="num">27 of 30</td><td><span class="dot "></span>Paid</td><td class="num">0.00</td></tr>
+          <tr><td><a href="#">Nana Yaw Asiedu</a><small>AIS/2018/0103</small></td><td>JHS 1</td><td>Mr. Kwaku Asiedu<small>055 000 0184</small></td><td class="num">22 of 30</td><td><span class="dot owed"></span>Not paid</td><td class="num">1,900.00</td></tr>
+          <tr><td><a href="#">Edem Kpodo</a><small>AIS/2017/0088</small></td><td>JHS 2</td><td>Mrs. Mawusi Kpodo<small>024 000 0196</small></td><td class="num">24 of 30</td><td><span class="dot owed"></span>Not paid</td><td class="num">1,900.00</td></tr>
+          <tr><td><a href="#">Nhyira Osei-Tutu</a><small>AIS/2026/0268</small></td><td>Creche</td><td>Mrs. Abigail Osei-Tutu<small>024 000 0213</small></td><td class="num">25 of 30</td><td><span class="dot part"></span>Part paid</td><td class="num">575.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="head" style="align-items:center"><p class="soft">Showing 12 of 364, most recently updated first</p><div class="btns"><a class="btn quiet small" href="#">Export list</a><a class="btn quiet small" href="#">Next 12</a></div></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

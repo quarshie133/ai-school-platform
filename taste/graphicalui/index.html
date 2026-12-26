@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · graphicalui.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+  :root { --canvas: #0c0c0c; --canvas-ink: #8a8a8a; --canvas-ink-strong: #ededed; --canvas-panel: rgba(28,28,28,.92); --canvas-line: rgba(255,255,255,.1); }
+  :root {
+    --taste-ground: #171717;
+    --taste-ink: #f5f5f3;
+    --taste-ink-soft: #aaaaa5;
+    --taste-pill: #2b2b29;
+    --taste-hover: #353532;
+    --taste-line: #383836;
+    --taste-sheet: #f5f5f3;
+    --taste-control: #242424;
+    --taste-accent: #fc032d;
+    --taste-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --taste-radius: 12px;
+    --taste-ease: cubic-bezier(.32,.72,0,1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · graphicalui.com
+Source:   https://www.graphicalui.com/ · captured 25 December 2026 at 1440 and phone width
+Feels:    calm warm-black page, big plain sentences, with small bright stickers doing all the talking
+Rules:    - Ink #f5f5f3 and #aaaaa5 on #171717: both slightly warm, never pure white text on the ground
+          - One display size: 500 at 48/64, tracking only -0.0005em; no bigger headline exists anywhere
+          - Body 400 at 20/32, tracking -0.02em; its heading is the same 20/32 at 500, only brighter
+          - Key words sit in #2b2b29 pills, 1.15em tall, with a white-edged sticker tilted 9deg at 1.44x
+          - Structure is 1px #383836 lines, no fills; one off-white sheet per page, radius 40, padding 64
+          - Press is scale 0.96 over 200ms cubic-bezier(.32,.72,0,1); hover only shifts colour in 180ms
+Swaps:    GT Standard (licensed) -> Inter Tight 400/500/600: same line runs 450px against 455px
+          System UI font in the small dark controls -> Inter Tight too, so one family covers all
+Avoid:    accent colour on text or main buttons, gradients, glows, shadows on the page, bold above 600
+By eye:   sheet corner, icons, sticker shapes; red and sticker bands (under 1% each) drawn wider to show. The hero's word-swap motion was not captured.
+Scale:    the card fan is drawn at about half the source's size; every other piece is 1:1
+source.png is the reference: not committed, remove it before sharing
+-->
+
+<template id="source" data-name="Source · first desktop screen, 1440 × 900" data-w="720">
+  <style>:host { display: block; background: var(--taste-ground); } img { display: block; width: 100%; } p { margin: 0; padding: 12px 20px 16px; font: 400 12px/20px var(--taste-sans); color: var(--taste-ink-soft); }</style>
+  <img src="source.png" alt="First screen of the reference site">
+  <p>graphicalui.com · 1440 × 900 · reference only, not ours</p>
+</template>
+
+<template id="palette" data-name="Palette · warm black, off-white and sticker colours" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 14px/20px var(--taste-sans); }
+    .wrap { padding: 32px; }
+    .strip { display: flex; height: 144px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 16px; margin-top: 28px; }
+    i { display: block; width: 32px; height: 32px; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 0 0 1px var(--taste-line); }
+    b { font-weight: 600; } .r { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:76;background:#171717"></div><div style="flex:7;background:#0c0c0c"></div><div style="flex:3;background:#242424"></div><div style="flex:2;background:#2b2b29"></div><div style="flex:8;background:#f5f5f3"></div><div style="flex:1;background:#fc032d"></div><div style="flex:1;background:#ffcc33"></div><div style="flex:1;background:#1f8fff"></div><div style="flex:1;background:#2bd965"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#171717"></i><b>#171717</b><div class="r">ground, 76% of the page</div></div>
+      <div><i style="background:#0c0c0c"></i><b>#0c0c0c</b><div class="r">sunken panels, terminal</div></div>
+      <div><i style="background:#242424"></i><b>#242424</b><div class="r">controls in dark panels</div></div>
+      <div><i style="background:#2b2b29"></i><b>#2b2b29</b><div class="r">word pills, pager track</div></div>
+      <div><i style="background:#383836"></i><b>#383836</b><div class="r">every 1px line</div></div>
+      <div><i style="background:#aaaaa5"></i><b>#aaaaa5</b><div class="r">body text, icons</div></div>
+      <div><i style="background:#f5f5f3"></i><b>#f5f5f3</b><div class="r">headlines, the one sheet</div></div>
+      <div><i style="background:#fc032d"></i><b>#fc032d</b><div class="r">selected thing in a demo</div></div>
+      <div><i style="background:#ffcc33"></i><b>#ffcc33</b><div class="r">sticker yellow</div></div>
+      <div><i style="background:#1f8fff"></i><b>#1f8fff</b><div class="r">sticker blue</div></div>
+      <div><i style="background:#2bd965"></i><b>#2bd965</b><div class="r">sticker green</div></div>
+      <div><i style="background:#61e1f5"></i><b>#61e1f5</b><div class="r">one tilted card</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · one grotesque, three weights" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 32px; }
+    .top { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+    .aa { font-size: 144px; line-height: 144px; font-weight: 500; letter-spacing: -.03em; }
+    .set { font-size: 20px; line-height: 32px; letter-spacing: -.02em; color: var(--taste-ink-soft); }
+    .w { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--taste-line); font-size: 24px; line-height: 32px; letter-spacing: -.02em; }
+    .w:first-child { margin-top: 24px; }
+    small { font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0; color: var(--taste-ink-soft); }
+  </style>
+  <div class="card">
+    <div class="top"><div class="aa">Aa</div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; ? ! , .</div></div>
+    <div>
+      <div class="w" style="font-weight:600">Open the calendar <small>600 · navigation, small controls</small></div>
+      <div class="w" style="font-weight:500">Open the calendar <small>500 · headlines, headings, buttons</small></div>
+      <div class="w" style="font-weight:400">Open the calendar <small>400 · body, lists, captions</small></div>
+    </div>
+    <small>Inter Tight, standing in for GT Standard, which is licensed</small>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · one display size, then 24 to 12" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 16px 32px; }
+    .row { display: grid; grid-template-columns: 1fr 210px; align-items: baseline; gap: 24px; padding: 18px 0; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border: 0; }
+    .l { font-size: 12px; line-height: 20px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .soft { color: var(--taste-ink-soft); }
+  </style>
+  <div class="in">
+    <div class="row"><span style="font:500 48px/64px var(--taste-sans);letter-spacing:-.0005em">Sort out Monday</span><span class="l">display · 500 · 48/64 · −0.0005em</span></div>
+    <div class="row"><span style="font:500 24px/32px var(--taste-sans);letter-spacing:-.02em">Save this week</span><span class="l">button · 500 · 24/32 · −0.02em</span></div>
+    <div class="row"><span style="font:600 20px/32px var(--taste-sans);letter-spacing:-.02em">Archive</span><span class="l">navigation · 600 · 20/64 · −0.02em</span></div>
+    <div class="row"><span style="font:500 20px/32px var(--taste-sans);letter-spacing:-.025em">Shared lists</span><span class="l">heading · 500 · 20/32 · −0.025em</span></div>
+    <div class="row"><span class="soft" style="font:400 20px/32px var(--taste-sans);letter-spacing:-.02em">Everyone sees the same list, in the same order.</span><span class="l">body · 400 · 20/32 · −0.02em</span></div>
+    <div class="row"><span style="font:400 18px/24px var(--taste-sans);letter-spacing:-.02em">Works without a signal</span><span class="l">list · 400 · 18/24 · −0.02em</span></div>
+    <div class="row"><span style="font:500 14px/20px var(--taste-sans)">Sort by date</span><span class="l">control · 500 · 14/20 · 0</span></div>
+    <div class="row"><span class="soft" style="font:400 12px/20px var(--taste-sans)">Edited an hour ago</span><span class="l">caption · 400 · 12/20 · 0</span></div>
+  </div>
+</template>
+
+<template id="signature" data-name="Signature · a sentence with stickers in its words" data-w="960" data-h="400">
+  <style>
+    :host { display: grid; place-items: center; height: 100%; background: var(--taste-ground); color: var(--taste-ink); }
+    h2 { margin: 0; font: 500 48px/64px var(--taste-sans); letter-spacing: -.0005em; text-align: center; }
+    .w { font: inherit; letter-spacing: inherit; color: inherit; border: 0; background: none; padding: 0 13.44px 0 4.8px; height: 64px; position: relative; isolation: isolate; cursor: pointer; border-radius: 999px; vertical-align: top; white-space: nowrap; }
+    .w::before { content: ""; position: absolute; z-index: -1; inset: 4px 0 5px; border-radius: 999px; background: var(--taste-pill); transition: background-color .18s ease; }
+    .w:hover::before { background: var(--taste-hover); }
+    .w:active { scale: .96; } .w { transition: scale .2s var(--taste-ease); }
+    .w:focus-visible { outline: 2px solid var(--taste-ink); outline-offset: 2px; }
+    svg { width: 66px; height: 66px; margin: -4px 5px -4px 0; vertical-align: middle; rotate: -9deg; overflow: visible; filter: drop-shadow(0 .96px 1.2px rgba(0,0,0,.08)); position: relative; top: -4px; }
+    .o { fill: #fff; stroke: #fff; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+    @media (prefers-reduced-motion: reduce) { .w, .w::before { transition: none; } }
+  </style>
+  <h2>A quiet place to write
+    <button class="w" type="button"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M14 14h36v28L40 52H14z"/><path fill="#ffcc33" d="M14 14h36v28L40 52H14z"/><path fill="#d99a10" d="M50 42H40v10z"/><path d="M21 24h22M21 32h15" stroke="#a87405" stroke-width="3.4" stroke-linecap="round"/></svg>notes</button>,<br>
+    water your
+    <button class="w" type="button"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="o"><path d="M32 34C31 22 22 15 11 16c0 12 9 19 21 18zM32 30c0-11 8-18 20-18 1 12-7 19-20 18z"/><path d="M19 38h26l-4 16H23z"/></g><path fill="#2bd965" d="M32 34C31 22 22 15 11 16c0 12 9 19 21 18z"/><path fill="#13b04c" d="M32 30c0-11 8-18 20-18 1 12-7 19-20 18z"/><path d="M32 28v12" stroke="#0c8a3a" stroke-width="3"/><path fill="#ff7a2f" d="M19 38h26l-4 16H23z"/><path fill="#d9561a" d="M19 38h26l-1.300 5H20.300z"/></svg>plants</button>, and split
+    <button class="w" type="button"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M16 12h32v42l-5.300-4-5.300 4-5.400-4-5.300 4-5.400-4-5.300 4z"/><path fill="#1f8fff" d="M16 12h32v42l-5.300-4-5.300 4-5.400-4-5.300 4-5.400-4-5.300 4z"/><path d="M23 22h11M23 30h18M23 38h18" stroke="#c4e4ff" stroke-width="3.400" stroke-linecap="round"/><circle cx="41" cy="22" r="3" fill="#ffcc33"/></svg>bills</button><br>
+    with the people at home.</h2>
+</template>
+
+<template id="buttons" data-name="Button · quiet link on dark, wide pill on light" data-w="700">
+  <style>
+    :host { display: block; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 28px 24px; justify-items: center; }
+    .light { background: var(--taste-sheet); }
+    button { border: 0; border-radius: 999px; height: 64px; cursor: pointer; white-space: nowrap; }
+    .n { font: 600 20px/64px var(--taste-sans); letter-spacing: -.02em; padding: 0 32px; background: transparent; color: rgb(245 245 243 / .3); transition: color .18s ease, background-color .18s ease, scale .2s var(--taste-ease); }
+    .n:hover, .n.h, .n.p { color: var(--taste-ink); background: var(--taste-hover); }
+    .b { font: 500 24px/32px var(--taste-sans); letter-spacing: -.02em; padding: 12px 32px; background: var(--taste-ground); color: var(--taste-ink); transition: scale .2s var(--taste-ease); }
+    button:active, .p { scale: .96; }
+    button:focus-visible, .f { outline: 2px solid currentColor; outline-offset: 3px; }
+    .n.f { color: var(--taste-ink); } .light button:focus-visible, .light .f { outline-color: var(--taste-ground); }
+    .b.d { opacity: .4; cursor: default; scale: none; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none !important; } }
+  </style>
+  <div class="row"><button class="n" type="button">Guide</button><button class="n h" type="button">Guide</button><button class="n p" type="button">Guide</button><button class="n f" type="button">Guide</button></div>
+  <div class="row light"><button class="b" type="button">Start</button><button class="b p" type="button">Start</button><button class="b f" type="button">Start</button><button class="b d" type="button" disabled>Start</button></div>
+</template>
+
+<template id="pager" data-name="Pager · dark puck in a soft track" data-w="280" data-h="136">
+  <style>
+    :host { display: grid; place-items: center; height: 100%; background: var(--taste-ground); }
+    .t { position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--taste-pill); }
+    .t::before { content: ""; position: absolute; left: 4px; top: 4px; width: 40px; height: 40px; border-radius: 50%; background: var(--taste-ground); box-shadow: 0 2px 6px rgb(0 0 0 / .2); translate: calc(var(--i, 0) * 44px) 0; transition: translate .24s cubic-bezier(.16,1,.3,1); }
+    button { position: relative; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; font: 600 14px/32px var(--taste-sans); color: var(--taste-ink-soft); cursor: pointer; }
+    button:hover, button[aria-pressed=true] { color: var(--taste-ink); }
+    button:focus-visible { outline: 2px solid var(--taste-ink); outline-offset: -2px; }
+    @media (prefers-reduced-motion: reduce) { .t::before { transition: none; } }
+  </style>
+  <div class="t"><button type="button" aria-pressed="true">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button></div>
+</template>
+<script>
+  taste.setup('pager', (root) => {
+    const t = root.querySelector('.t'), b = [...t.children]
+    b.forEach((x, i) => x.addEventListener('click', () => { t.style.setProperty('--i', i); b.forEach((y) => y.setAttribute('aria-pressed', y === x)) }))
+  })
+</script>
+
+<template id="sheet" data-name="Card · the one off-white sheet" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-ground); }
+    .s { margin: 32px; padding: 64px; border-radius: 40px; background: var(--taste-sheet); color: var(--taste-ground); font-family: var(--taste-sans); }
+    h3 { margin: 0 0 32px; font: 500 48px/64px var(--taste-sans); letter-spacing: -.0005em; white-space: nowrap; }
+    button { width: 100%; height: 64px; border: 0; border-radius: 999px; background: var(--taste-ground); color: var(--taste-ink); font: 500 24px/32px var(--taste-sans); letter-spacing: -.02em; cursor: pointer; transition: scale .2s var(--taste-ease); }
+    button:active { scale: .96; } button:focus-visible { outline: 2px solid var(--taste-ground); outline-offset: 3px; }
+    s { margin-left: 8px; color: #747472; }
+    ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 12px; }
+    li { display: flex; gap: 12px; align-items: center; font: 400 18px/24px var(--taste-sans); letter-spacing: -.02em; }
+    svg { width: 20px; height: 20px; flex: none; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+  <div class="s"><h3>A year of quiet.</h3><button type="button">Join for $24 <s>$36</s></button>
+    <ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.600"><path d="M4 10.500 8 14.500 16.500 5.500"/></svg>Every list on every device</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.600"><path d="M4 10.500 8 14.500 16.500 5.500"/></svg>Room for six people</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.600"><path d="M4 10.500 8 14.500 16.500 5.500"/></svg>Export whenever you like</li></ul></div>
+</template>
+
+<template id="panel" data-name="Panel · hairline cells, no fill" data-w="700">
+  <style>
+    :host { display: block; background: var(--taste-ground); }
+    .g { margin: 32px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--taste-line); border-radius: 24px; }
+    .c { padding: 32px; } .c + .c { border-left: 1px solid var(--taste-line); }
+    svg { display: block; width: 32px; height: 32px; margin-bottom: 32px; color: var(--taste-ink-soft); }
+    h4 { margin: 0; font: 500 20px/32px var(--taste-sans); letter-spacing: -.025em; color: var(--taste-ink); }
+    p { margin: 0; font: 400 20px/32px var(--taste-sans); letter-spacing: -.02em; color: var(--taste-ink-soft); }
+    code { font: 500 16px/24px var(--taste-sans); padding: 2px 8px; border-radius: 999px; background: var(--taste-pill); }
+  </style>
+  <div class="g">
+    <div class="c"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v5M21 4v5"/></svg><h4>One calendar</h4><p>Birthdays, bins and dentist trips in one view.</p></div>
+    <div class="c"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27S5 20.500 5 12.500A5.800 5.800 0 0 1 16 10a5.800 5.800 0 0 1 11 2.500C27 20.500 16 27 16 27z"/></svg><h4>Kept private</h4><p>Only <code>HOME</code> members can open what you add.</p></div>
+  </div>
+</template>
+
+<template id="accordion" data-name="List row · question that opens" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); }
+    .l { padding: 8px 32px; }
+    details + details { border-top: 1px solid var(--taste-line); }
+    summary { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; font: 500 20px/32px var(--taste-sans); letter-spacing: -.025em; color: var(--taste-ink); cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus-visible { outline: 2px solid var(--taste-ink); outline-offset: -8px; border-radius: 12px; }
+    svg { width: 20px; height: 20px; color: var(--taste-ink-soft); } details[open] svg { rotate: 180deg; }
+    p { margin: 0; padding: 0 0 32px; font: 400 20px/32px var(--taste-sans); letter-spacing: -.02em; color: var(--taste-ink-soft); }
+  </style>
+  <div class="l">
+    <details open><summary>Can I use it on my own?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.600"><path d="m4 7 6 6 6-6"/></svg></summary><p>Yes. Many people start alone and invite someone later.</p></details>
+    <details><summary>What happens if I stop paying?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.600"><path d="m4 7 6 6 6-6"/></svg></summary><p>Your lists stay readable, and you can export them.</p></details>
+  </div>
+</template>
+
+<template id="controls" data-name="Controls · dark panel, selects and a segmented tab" data-w="360">
+  <style>
+    :host { display: block; background: #101010; color: #eee; font: 500 14px/20px var(--taste-sans); }
+    .p { padding: 24px; display: grid; gap: 12px; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; background: var(--taste-control); margin-bottom: 12px; }
+    .seg button { height: 36px; border: 0; border-radius: 10px; background: none; color: inherit; font: 600 14px/20px var(--taste-sans); cursor: pointer; }
+    .seg [aria-pressed=true] { background: #404040; }
+    .f { display: flex; align-items: center; height: 40px; padding: 0 12px; border: 0; border-radius: var(--taste-radius); background: var(--taste-control); color: #a3a3a3; font: inherit; cursor: pointer; transition: background-color .12s ease; }
+    .f:hover { background: #2e2e2e; } .f b { margin-left: auto; font-weight: 500; color: #eee; } svg { width: 16px; height: 16px; margin-left: 6px; }
+    button:focus-visible { outline: 2px solid #eee; outline-offset: 2px; }
+    .f[disabled] { opacity: .4; cursor: default; }
+    .hues { display: flex; height: 40px; border-radius: var(--taste-radius); position: relative; margin: 4px 0; }
+    .hues i { flex: 1; } .hues i:first-child { border-radius: 12px 0 0 12px; } .hues i:last-child { border-radius: 0 12px 12px 0; }
+    .hues i.on { border-radius: 9px; margin: -3px 0; box-shadow: 0 0 0 3px #fff; z-index: 1; }
+    @media (prefers-reduced-motion: reduce) { .f { transition: none; } }
+  </style>
+  <div class="p">
+    <div class="seg"><button type="button" aria-pressed="true">Look</button><button type="button" aria-pressed="false">Sound</button></div>
+    <button class="f" type="button">Paper<b>Lined</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.400"><path d="m5 6 3-3 3 3M5 10l3 3 3-3"/></svg></button>
+    <button class="f" type="button">Reminders<b>Gentle</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.400"><path d="m5 6 3-3 3 3M5 10l3 3 3-3"/></svg></button>
+    <button class="f" type="button" disabled>Backup<b>Off</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.400"><path d="m5 6 3-3 3 3M5 10l3 3 3-3"/></svg></button>
+    <div class="hues" role="img" aria-label="Colour strip with red selected"><i style="background:#e619e6"></i><i style="background:#ff5cf0"></i><i style="background:#ff2e93"></i><i class="on" style="background:#fc032d"></i><i style="background:#ff6a00"></i><i style="background:#ff9500"></i><i style="background:#c9a24a"></i><i style="background:#ffe600"></i></div>
+  </div>
+</template>
+
+<template id="fan" data-name="Cards · a fan of small worlds" data-w="720" data-h="320">
+  <style>
+    :host { display: block; position: relative; height: 100%; overflow: hidden; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .k { position: absolute; box-sizing: border-box; padding: 16px; box-shadow: 0 8px 16px rgb(0 0 0 / .2); font: 500 16px/22px var(--taste-sans); letter-spacing: -.02em; }
+    .a { left: 34px; top: 138px; width: 176px; height: 112px; rotate: -20deg; border-radius: 6px; background: #eeecd6; color: #11120e; font: 500 19px/22px Georgia, serif; }
+    .b { left: 128px; top: 84px; width: 184px; height: 104px; rotate: -11deg; border-radius: 30px; background: #30312e; color: var(--taste-ink-soft); padding: 22px 24px; font-size: 20px; line-height: 26px; } .b em { font-style: normal; color: var(--taste-ink); }
+    .c { left: 252px; top: 56px; width: 116px; height: 122px; rotate: -5deg; border-radius: 8px; background: #4763ff; }
+    .d { left: 316px; top: 62px; width: 176px; height: 100px; rotate: 3deg; border-radius: 14px; background: #fff; color: #171717; text-align: center; }
+    .bar { position: relative; height: 32px; margin-top: 12px; border-radius: 99px; background: #f0f0f0; } .bar::after { content: ""; position: absolute; left: 62%; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--taste-accent); }
+    .e { left: 452px; top: 88px; width: 156px; height: 104px; rotate: 13deg; border-radius: 12px; background: #323232; }
+    .f { left: 546px; top: 148px; width: 136px; height: 92px; rotate: 23deg; border-radius: 8px; background: #61e1f5; color: #005c6e; }
+    svg { display: block; width: 100%; height: 100%; }
+  </style>
+  <div class="k a">What shall we cook tonight?</div>
+  <div class="k b">rain <em>until 4</em><br>then <em>clear</em></div>
+  <div class="k c"><svg viewBox="0 0 84 90" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32 24 16l18 16v24H6zM19 56V42h10v14"/><path d="M8 74h30"/></svg></div>
+  <div class="k e"><svg viewBox="0 0 124 72" fill="none"><path d="M2 60 26 54l10-14 12 16 30-4L92 12l14 44 16-3" stroke="#e36bf0" stroke-width="2" stroke-linejoin="round"/><circle cx="92" cy="12" r="4.500" fill="#e36bf0"/></svg></div>
+  <div class="k f">On my way, save me a seat</div>
+  <div class="k d">Hours slept<div class="bar"></div></div>
+</template>
+
+<template id="motion" data-name="Motion · the knob steps and stretches" data-w="400" data-h="260">
+  <style>
+    :host { display: grid; place-items: center; height: 100%; position: relative; background: var(--taste-ground); font-family: var(--taste-sans); }
+    .c { width: 300px; box-sizing: border-box; padding: 24px; border-radius: 20px; background: #fff; color: #171717; text-align: center; font: 500 20px/32px var(--taste-sans); letter-spacing: -.025em; }
+    .t { position: relative; height: 48px; margin-top: 16px; border-radius: 99px; background: #f0f0f0; display: flex; align-items: center; justify-content: space-around; padding: 0 12px; }
+    .t i { width: 6px; height: 6px; border-radius: 50%; background: #cdcdcd; }
+    .k { position: absolute; left: 50%; top: 6px; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; background: var(--taste-accent); animation: step 8s cubic-bezier(.22,1,.36,1) infinite, squash 8s ease-in-out infinite; }
+    @keyframes step { 0%, 20%, 77.5%, 100% { translate: 0; } 27.5%, 45% { translate: 46px; } 52.5%, 70% { translate: -46px; } }
+    @keyframes squash { 0%, 20%, 27.5%, 45%, 52.5%, 70%, 77.5%, 100% { filter: blur(0); transform: scale(1); } 21.875%, 71.875% { filter: blur(1.5px); transform: scale(1.08,.96); } 46.875% { filter: blur(3px); transform: scale(1.16,.92); } }
+    .off .k { animation-play-state: paused; }
+    .z { position: absolute; right: 12px; bottom: 10px; border: 0; background: none; color: var(--taste-ink-soft); font: 400 12px/20px var(--taste-sans); cursor: pointer; }
+    .z:focus-visible { outline: 2px solid var(--taste-ink); border-radius: 4px; }
+    @media (prefers-reduced-motion: reduce) { .k { animation: none; } .z { display: none; } }
+  </style>
+  <div class="c">Room temperature<div class="t"><i></i><i></i><i></i><i></i><i></i><span class="k"></span></div></div>
+  <button class="z" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const z = root.querySelector('.z'), c = root.querySelector('.c')
+    z.addEventListener('click', () => { z.textContent = c.classList.toggle('off') ? 'Play' : 'Pause' })
+  })
+</script>
+
+<template id="application" data-name="Application · a school fee receipt" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 400 20px/32px var(--taste-sans); letter-spacing: -.02em; }
+    .w { padding: 48px; }
+    h3 { margin: 0 0 32px; font: 500 48px/64px var(--taste-sans); letter-spacing: -.0005em; }
+    .p { position: relative; isolation: isolate; white-space: nowrap; padding: 0 14px 0 5px; }
+    .p::before { content: ""; position: absolute; z-index: -1; inset: 1px 0 0; border-radius: 999px; background: var(--taste-pill); }
+    .p svg { width: 62px; height: 62px; margin: -8px 6px -8px 0; vertical-align: middle; rotate: -9deg; position: relative; top: -4px; overflow: visible; }
+    dl { margin: 0; border: 1px solid var(--taste-line); border-radius: 24px; padding: 0 32px; }
+    dl div { display: flex; justify-content: space-between; padding: 20px 0; } dl div + div { border-top: 1px solid var(--taste-line); }
+    dt { color: var(--taste-ink-soft); } dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .a { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 32px; }
+    button { height: 64px; border: 0; border-radius: 999px; cursor: pointer; transition: scale .2s var(--taste-ease), color .18s ease, background-color .18s ease; }
+    .m { background: var(--taste-sheet); color: var(--taste-ground); font: 500 24px/32px var(--taste-sans); letter-spacing: -.02em; }
+    .q { padding: 0 32px; background: none; color: var(--taste-ink-soft); font: 600 20px/32px var(--taste-sans); letter-spacing: -.02em; } .q:hover { background: var(--taste-hover); color: var(--taste-ink); }
+    button:active { scale: .96; } button:focus-visible { outline: 2px solid var(--taste-ink); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+  <div class="w">
+    <h3>Ama’s fees are <span class="p"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="#fff" stroke="#fff" stroke-width="7"/><circle cx="32" cy="32" r="20" fill="#2bd965"/><path d="m22 33 7 7 13-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>received</span></h3>
+    <dl><div><dt>Paid in cash</dt><dd>GHS 500.00</dd></div><div><dt>Still to pay</dt><dd>GHS 250.00</dd></div><div><dt>Receipt</dt><dd>ADS-R-0638</dd></div></dl>
+    <div class="a"><button class="m" type="button">Print receipt</button><button class="q" type="button">Close</button></div>
+  </div>
+</template>
+</body>
+</html>

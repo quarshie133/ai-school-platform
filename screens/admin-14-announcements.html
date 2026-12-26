@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=1440">
+  <title>Admin · Announcements and SMS · AIS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="screen-label"><span><b>Admin</b>Announcements and SMS</span><span>Concept design</span></div>
+<div class="app">
+  <aside class="side">
+    <p class="school">American International School, Ghana</p>
+    <nav class="nav" aria-label="Main">
+      <a href="admin-02-dashboard.html">Dashboard</a>
+      <a href="admin-03-students.html">Students</a>
+      <a href="admin-05-admissions.html">Admissions</a>
+      <a href="admin-06-staff.html">Staff</a>
+      <a href="admin-08-classes.html">Classes</a>
+      <a href="admin-09-fee-structure.html">Fees</a>
+      <a href="admin-12-report-card.html">Results</a>
+      <a href="admin-13-timetable.html">Timetable</a>
+      <a href="admin-14-announcements.html" aria-current="page">Announcements</a>
+      <a href="admin-15-settings.html">Settings</a>
+    </nav>
+    <div class="me"><p>Mr. Samuel Nii Laryea</p><p class="label">Headteacher</p></div>
+  </aside>
+  <main class="main">
+    <header class="head"><div><p class="soft">SMS goes to 298 guardians</p><h1>Announcements</h1></div></header>
+
+    <div class="cols"><form class="grow stack g24"><h2>New message</h2>
+      <div class="field"><span class="label">Send to</span><div class="seg fill"><button type="button" aria-pressed="true">All guardians</button><button type="button" aria-pressed="false">One class</button><button type="button" aria-pressed="false">Owing fees</button><button type="button" aria-pressed="false">Staff</button></div></div>
+      <label class="field "><span class="label">Title in the parent app</span><input type="text" value="PTA meeting"></label>
+      <label class="field"><span class="label">Message</span><textarea>AIS: PTA meeting on Saturday 20 March 2027 at 9:00 am in the school hall. We will discuss Third Term plans. Please attend.</textarea><span class="label">122 of 160 characters, 1 SMS each</span></label>
+      <div class="btns"><a class="btn" href="#">Send to 298</a><a class="btn quiet" href="#">Send later</a></div></form>
+      <aside class="desk" style="width:360px;padding:32px"><p class="label">How it looks on a phone</p><div class="sheet" style="margin-top:16px;padding:24px;border-radius:24px 24px 24px 4px"><p>AIS: PTA meeting on Saturday 20 March 2027 at 9:00 am in the school hall. We will discuss Third Term plans. Please attend.</p></div></aside></div>
+    <section><h2 style="margin-bottom:8px">Sent this week</h2><table class="table flush"><thead><tr><th>Message</th><th>Sent to</th><th>Sent</th><th class="num">Guardians</th><th class="num">Delivered</th><th></th></tr></thead><tbody><tr><td><b style="font-weight:500">Mid-term break</b></td><td>All guardians</td><td>19 Feb, 12:40 pm</td><td class="num">298</td><td class="num">294</td><td><span class="dot part"></span>4 not delivered. <a href="#">Try again</a></td></tr>
+<tr><td><b style="font-weight:500">JHS 3 mock exams</b></td><td>JHS 3 guardians</td><td>17 Feb, 9:15 am</td><td class="num">25</td><td class="num">25</td><td><span class="dot"></span>All delivered</td></tr>
+<tr><td><b style="font-weight:500">Second-term fees</b></td><td>Guardians with a balance</td><td>15 Feb, 8:30 am</td><td class="num">104</td><td class="num">102</td><td><span class="dot part"></span>2 not delivered. <a href="#">Try again</a></td></tr></tbody></table></section>
+  </main>
+</div>
+</body>
+</html>
