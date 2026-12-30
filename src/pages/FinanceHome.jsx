@@ -10,10 +10,11 @@ export default function FinanceHome() {
   const share = school.collected / school.billed
   return (
     <>
-      <header className="till">
-        <div className="grow"><p>Friday 19 February</p><h1><b>{cedis(today)}</b> today</h1>
+      <header className="hero till">
+        <div><p>Friday 19 February</p><h1><b>{cedis(today)}</b> today</h1>
           <div className="btns"><Link className="btn yellow" to="/finance/record"><Receipt size={24} aria-hidden />Take payment</Link><Link className="btn cream" to="/finance/slips"><FileCheck size={24} aria-hidden />Bank slips{waiting.length > 0 && <i className="badge">{waiting.length}</i>}</Link></div></div>
-        <Ring value={share} size={176} width={20} label={`${(share * 100).toFixed(1)}% of Semester 2 fees collected`}><b>{(share * 100).toFixed(1)}%</b><small>collected</small></Ring>
+        <img src="/photos/drawing.webp" alt="A hand with a pencil, working on paper" />
+        <span className="disc"><Ring value={share} size={176} width={20} label={`${(share * 100).toFixed(1)}% of Semester 2 fees collected`}><b>{(share * 100).toFixed(1)}%</b><small>collected</small></Ring></span>
       </header>
       {waiting.length > 0 && <Link className="found" to="/finance/slips"><span className="tour-icon"><FileCheck size={24} aria-hidden /></span><div className="grow"><h3>{cedis(pending)} to check</h3><p className="soft">Mrs. Akosua Frimpong sent a bank slip</p></div><ChevronRight size={24} aria-hidden /></Link>}
       <Money action={<Link className="btn quiet small" to="/finance/balances">Balances</Link>} />
