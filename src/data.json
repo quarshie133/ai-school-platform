@@ -1587,5 +1587,185 @@
 "Thu 3 June 2027",
 45
 ]
+],
+"kofiDay": [
+[
+"8:00–9:00",
+"Mathematics",
+"Mr. Selorm Agbeko"
+],
+[
+"9:00–10:00",
+"English Language Arts",
+"Mrs. Gifty Amankwah"
+],
+[
+"10:00–10:30",
+"Break",
+""
+],
+[
+"10:30–11:30",
+"Science",
+"Mr. Ibrahim Yakubu"
+],
+[
+"11:30–12:30",
+"Social Studies",
+"Ms. Dzifa Mawuli"
+],
+[
+"12:30–1:15",
+"Lunch",
+""
+],
+[
+"1:15–2:15",
+"Technology",
+"Mr. Paa Kwesi Eshun"
+],
+[
+"2:15–3:00",
+"French",
+"Mrs. Afia Konadu"
+]
+],
+"homework": [
+[
+"Mathematics",
+"Solve 5 linear equations",
+"Mon 22 Feb 2027",
+"Not started"
+],
+[
+"Science",
+"Label a diagram of the human heart",
+"Tue 23 Feb 2027",
+"In progress"
+],
+[
+"English Language Arts",
+"Write a one-page letter to a friend",
+"Fri 19 Feb 2027",
+"Handed in"
+]
+],
+"amaHomework": [
+[
+"English Language Arts",
+"Read chapter 4 and write five sentences",
+"Mon 22 Feb 2027",
+"Not started"
+],
+[
+"French",
+"Practice ten greetings out loud",
+"Wed 24 Feb 2027",
+"Not started"
+],
+[
+"Science",
+"Draw the parts of a plant",
+"Fri 19 Feb 2027",
+"Handed in"
+]
+],
+"messages": [
+[
+"Ama Frimpong",
+"Ms. Abena Serwaa Owusu",
+"Thu 18 Feb, 3:20 pm",
+"Ama read to the whole class today. Everyone could hear her."
+],
+[
+"Ama Frimpong",
+"Mrs. Akosua Frimpong",
+"Thu 18 Feb, 5:05 pm",
+"Thank you! She practiced all week."
+],
+[
+"Ama Frimpong",
+"Ms. Abena Serwaa Owusu",
+"Fri 19 Feb, 2:50 pm",
+"Please help her practice ten French greetings before Wednesday."
+],
+[
+"Kofi Frimpong",
+"Mr. Selorm Agbeko",
+"Wed 17 Feb, 4:10 pm",
+"Kofi helped two classmates with their equations today."
+],
+[
+"Kofi Frimpong",
+"Mrs. Akosua Frimpong",
+"Wed 17 Feb, 6:30 pm",
+"That is good news. Thank you."
+],
+[
+"Kwabena Amoah",
+"Mrs. Esi Amoah",
+"Fri 19 Feb, 7:15 am",
+"Kwabena has a cold. He is staying home today."
+],
+[
+"Kwabena Amoah",
+"Ms. Abena Serwaa Owusu",
+"Fri 19 Feb, 7:40 am",
+"Thank you for telling me. I hope he feels better soon."
+]
+],
+"gate": [
+[
+"Ama Frimpong",
+"7:08 am"
+],
+[
+"Kofi Frimpong",
+"7:09 am"
+],
+[
+"Adjoa Nyarko",
+"6:52 am"
+],
+[
+"Kojo Antwi-Danso",
+"7:14 am"
+],
+[
+"Maame Esi Quansah",
+"6:47 am"
+],
+[
+"Rahinatu Iddrisu",
+"6:55 am"
+],
+[
+"Kwesi Ansah",
+"7:21 am"
+],
+[
+"Edem Kpodo",
+"7:26 am"
+],
+[
+"Dela Agbenyega",
+"–"
+],
+[
+"Zainab Mohammed",
+"–"
+],
+[
+"Nana Yaw Asiedu",
+"–"
+],
+[
+"Nhyira Osei-Tutu",
+"–"
+],
+[
+"Kwabena Amoah",
+"–"
+]
 ]
 }

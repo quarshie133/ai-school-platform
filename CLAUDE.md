@@ -16,7 +16,7 @@ This project holds concept screens for pitching a school management platform to 
 
 ## Data
 - Use the same people, balances and dates on every screen. Take them from `docs/sample-data.md`, then run `python -X utf8 scripts/data.py` to refresh `src/data.json`.
-- Use Ghanaian names, GH₵ amounts, First/Second/Third Term, and classes from Creche to JHS 3.
+- Use Ghanaian names, GH₵ amounts and AIS's real structure: classes from Pre-K2 to 12th Grade in Pre-school, Elementary, Middle School and High School; two semesters of two quarters; letter grades from its handbook. Not GES grades, JHS or terms.
 - If a screen needs a value that is missing, add it to `docs/sample-data.md` first and keep the totals adding up.
 - Never add real student data, passwords or API keys.
 

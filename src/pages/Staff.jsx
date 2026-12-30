@@ -1,12 +1,15 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Phone, Search, UserPlus } from 'lucide-react'
 import { Avatar, Seg, Soon } from '../components/Ui.jsx'
 import { staff } from '../data.js'
 
 const kind = (r) => (r === 'Homeroom teacher' ? 'Homeroom' : r === 'Subject teacher' ? 'Subject' : 'Office')
+
 export default function Staff() {
-  const [q, setQ] = useState('')
+  const [params] = useSearchParams()
+  const [q, setQ] = useState(params.get('find') ?? '')
+  useEffect(() => { if (params.get('find')) setQ(params.get('find')) }, [params])
   const [show, setShow] = useState('All')
   const flat = (s) => s.toLowerCase().replace(/\s/g, '')
   const list = staff.filter((p) => flat(p.name + p.works + p.role + p.phone).includes(flat(q)) && (show === 'All' || kind(p.role) === show))

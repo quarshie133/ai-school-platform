@@ -46,7 +46,7 @@ function Spotlight({ steps, step, setStep, stop }) {
         if (!found) {
           found = true
           const r = el.getBoundingClientRect()
-          if (getComputedStyle(el.closest('.tabs, .side') ?? el).position !== 'sticky')
+          if (![el, el.closest('.bar'), el.closest('.side')].some((e) => e && ['sticky', 'fixed'].includes(getComputedStyle(e).position)))
             window.scrollBy({ top: r.top - Math.max(90, (innerHeight - r.height) / 2 - 90), behavior: still ? 'auto' : 'smooth' })
         }
         const r = el.getBoundingClientRect()

@@ -23,7 +23,7 @@ To confirm with the school: the 2026-2027 handbook, real fees, class sizes, and 
 
 - Every screen shows this date.
 - Balances are the **closing balances at 3:30 pm**, after both of the family's payments that day.
-- Payment screens show a payment happening, so they also show the balance before it.
+- The app opens on those closing balances. Payments taken in the demo come after them: the first is receipt AIS-R-0646 at 3:32 pm, and each one adds a receipt number and a minute. They change the totals on every role's screens until the browser tab is closed.
 - Semester 2 runs from Tuesday 12 January to Thursday 3 June 2027. The last 30 school days are 17 and 18 December, then 12 January to 19 February without Friday 5 February, a staff training day.
 
 ## School
@@ -45,7 +45,8 @@ The school is real, and its name, address and email come from its website. Every
 |---|---|---|
 | Head of School | Mr. Samuel Nii Laryea | Uses the Admin screens, signs reports |
 | Board chair | Mrs. Comfort Adwoa Boateng | |
-| Head of Finance | Mr. Daniel Tetteh Quaye | Records payments |
+| Head of Finance | Mr. Daniel Tetteh Quaye | Uses the Finance screens, records payments, checks bank slips |
+| Gate and security | Mr. Alhassan Yakubu | Uses the Gate screens |
 | Teacher | Ms. Abena Serwaa Owusu | 4th Grade homeroom teacher; uses the Teacher screens, signs Ama's report |
 | Parent | Mrs. Akosua Frimpong | Mother of Ama and Kofi; phone 024 000 0142 (placeholder) |
 
@@ -257,12 +258,43 @@ Two applications are waiting for a decision.
 | Ama | Present | 29 of 30 (96.7%) | Tue 2 Feb | 84 of 87 |
 | Kofi | Present | 28 of 30 (93.3%) | Wed 27 Jan, Thu 11 Feb | 83 of 87 |
 
-### Gate at 7:08 am (not in the current screen list)
+### Gate at 7:08 am
 
 - Ama's scan is number 96 of the morning.
 - The internet was down from 6:58 to 7:06 am. The tablet saved 14 scans while offline.
 - At 7:08 am it is back online: 9 of the 14 have synced and 5 are waiting. So 91 of the 96 scans are synced.
 - Ama's scan went through live. The SMS to her mother was sent at 7:08 am.
+
+### Gate cards today
+
+The twelve students on the Students list, plus Kwabena Amoah, who is at home with a cold. "Away" students are part of today's 17 absent. A dash means no arrival.
+
+| Student | Arrived |
+|---|---|
+| Ama Frimpong | 7:08 am |
+| Kofi Frimpong | 7:09 am |
+| Adjoa Nyarko | 6:52 am |
+| Kojo Antwi-Danso | 7:14 am |
+| Maame Esi Quansah | 6:47 am |
+| Rahinatu Iddrisu | 6:55 am |
+| Kwesi Ansah | 7:21 am |
+| Edem Kpodo | 7:26 am |
+| Dela Agbenyega | – |
+| Zainab Mohammed | – |
+| Nana Yaw Asiedu | – |
+| Nhyira Osei-Tutu | – |
+| Kwabena Amoah | – |
+
+- **Checking in late:** the first late arrival is stamped 8:20 am, then one minute later each time.
+- **Replay 7:08 am:** a demo button that sets Ama and Kofi back to not arrived, so their check-in can be shown. The school then has 345 in and 19 away until they are scanned.
+- **Offline:** scans made offline wait on the tablet. Other screens and the SMS change only once the tablet is back online.
+- **SMS:** "AIS: [Student] arrived at school at [time] on Fri 19 Feb 2027." Nothing is really sent.
+
+### ID cards
+
+- The card number is AIS-27- and the last four digits of the admission number. The QR code holds AIS-DEMO- and the same digits. A replacement card adds -2, then -3.
+- A stopped card no longer checks a student in. The gate can still check the student in by hand.
+- **Pictures are drawings, not photos.** No real child's photo sits beside an invented name.
 
 ## Latest results: Semester 1, 2026/2027
 
@@ -366,9 +398,9 @@ The handbook's table stops at D-. F as 0.00 is assumed.
 
 The app shows IB assessments, Ghana Day, quarter exams and the PTO meeting.
 
-## Lesson note (not in the current screen list)
+## Lesson note
 
-Drafted today for next week and edited by Ms. Abena Serwaa Owusu.
+This is the full sample, for Quarter 3, Week 7. It is a simulated AI draft that Ms. Abena Serwaa Owusu edits. The layout below is the sample's own; **confirm it against the lesson note template AIS uses.** Drafts for other weeks and subjects use the topics in `src/notes.js`.
 
 | Field | Value |
 |---|---|
@@ -389,9 +421,9 @@ Drafted today for next week and edited by Ms. Abena Serwaa Owusu.
 | Phase 3: Reflection (10 min) | Learners tell a partner one pair of equal fractions and how they know. |
 | Assessment | Complete: 1/2 = ?/4, 1/2 = ?/8, 1/3 = ?/6. Answers: 2, 4, 2. |
 
-## Student portal (not in the current screen list)
+## Student view
 
-The student is Kofi Frimpong, 8th Grade.
+The student is Kofi Frimpong, 8th Grade. He signs in with his admission number.
 
 ### Timetable, Friday 19 February 2027
 
@@ -414,7 +446,21 @@ The student is Kofi Frimpong, 8th Grade.
 | Science | Label a diagram of the human heart | Tue 23 Feb 2027 | In progress |
 | English Language Arts | Write a one-page letter to a friend | Fri 19 Feb 2027 | Handed in |
 
+### Homework for Ama
+
+| Subject | Task | Due | Status |
+|---|---|---|---|
+| English Language Arts | Read chapter 4 and write five sentences | Mon 22 Feb 2027 | Not started |
+| French | Practice ten greetings out loud | Wed 24 Feb 2027 | Not started |
+| Science | Draw the parts of a plant | Fri 19 Feb 2027 | Handed in |
+
+### Next lesson
+
+School is over at 3:30 pm on Friday, so Kofi's next lesson is Monday 22 February, 8:00 am: Mathematics with Mr. Selorm Agbeko.
+
 ### AI study helper
+
+All answers are written in advance in `src/helper.js` and labelled "Simulated". It gives hints, not finished homework.
 
 - **Kofi:** "How do I solve 3x + 5 = 20?"
 - **Helper:** "Start by getting 3x on its own. What can you take away from both sides?"
@@ -539,6 +585,20 @@ Ms. Owusu: joined September 2019, B.Ed. Elementary Education, present 30 of the 
 | Nana Akua Sarpong | Kindergarten | 12 March 2022 | Mrs. Doris Sarpong | 024 000 0221 | 19 Feb 2027 |
 | Fiifi Hayford | 2nd Grade | 8 July 2020 | Mr. Joseph Hayford | 055 000 0228 | 17 Feb 2027 |
 
+## Messages between parents and teachers
+
+One conversation per child. Mrs. Esi Amoah is Kwabena Amoah's mother.
+
+| Child | From | Sent | Text |
+|---|---|---|---|
+| Ama Frimpong | Ms. Abena Serwaa Owusu | Thu 18 Feb, 3:20 pm | Ama read to the whole class today. Everyone could hear her. |
+| Ama Frimpong | Mrs. Akosua Frimpong | Thu 18 Feb, 5:05 pm | Thank you! She practiced all week. |
+| Ama Frimpong | Ms. Abena Serwaa Owusu | Fri 19 Feb, 2:50 pm | Please help her practice ten French greetings before Wednesday. |
+| Kofi Frimpong | Mr. Selorm Agbeko | Wed 17 Feb, 4:10 pm | Kofi helped two classmates with their equations today. |
+| Kofi Frimpong | Mrs. Akosua Frimpong | Wed 17 Feb, 6:30 pm | That is good news. Thank you. |
+| Kwabena Amoah | Mrs. Esi Amoah | Fri 19 Feb, 7:15 am | Kwabena has a cold. He is staying home today. |
+| Kwabena Amoah | Ms. Abena Serwaa Owusu | Fri 19 Feb, 7:40 am | Thank you for telling me. I hope he feels better soon. |
+
 ## SMS history
 
 The school has 298 guardians on its list; some have more than one child here.
@@ -564,7 +624,7 @@ Dates come from the 2026-2027 calendar on the AIS website. School days are count
 
 ## Clearing the balance from the phone
 
-The parent pay screens show what happens next, after every other screen: at 3:32 pm Mrs. Frimpong pays the family's last GH₵ 550 by MoMo. No other screen counts this payment.
+If Mrs. Frimpong pays the family's last GH₵ 550 first, this is the result. The money goes to Ama's balance first, then Kofi's.
 
 | Receipt | Time | Student | Balance before | Paid | Balance after |
 |---|---|---|---:|---:|---:|
@@ -572,6 +632,10 @@ The parent pay screens show what happens next, after every other screen: at 3:32
 | AIS-R-0647 | 3:32 pm | Kofi | 300 | 300 | 0 |
 
 - **SMS:** "AIS: GHS 550.00 received for Ama and Kofi Frimpong. Receipts AIS-R-0646 and AIS-R-0647. Balance: GHS 0.00. Thank you."
+- **Whole school after it:** 551,450 collected, 72,250 outstanding, 94 debtors, 6,650 received today.
+- **MoMo and card** count at once. **A bank slip** counts only when Mr. Quaye confirms it; until then the balance stays the same and the parent sees "waiting".
+- **Card on the screen:** "Sample card, ending 4242". No card details are ever asked for.
+- **Bank details on the screen:** Sample Bank, account 000 000 0000, reference FRIMPONG-0142. Real ones to come from the school.
 
 ## Mathematics scores being typed in
 

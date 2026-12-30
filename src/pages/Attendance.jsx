@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { Avatar, useToast } from '../components/Ui.jsx'
 import { register } from '../data.js'
+import { useSchool } from '../school.js'
 
 export default function Attendance() {
   const say = useToast()
-  const [away, setAway] = useState(['Kwabena Amoah'])
+  const { gone, mark } = useSchool()
+  const away = register.filter((r) => gone.includes(r.name)).map((r) => r.name)
   const [saved, setSaved] = useState(false)
-  const tap = (n) => { setSaved(false); setAway(away.includes(n) ? away.filter((x) => x !== n) : [...away, n]) }
+  const tap = (n) => { setSaved(false); mark(n) }
   return (
     <>
       <header className="head"><div><p className="soft">Friday 19 February, 8:05 am</p><h1>Who is away?</h1></div></header>

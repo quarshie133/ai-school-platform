@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { FlaskConical } from 'lucide-react'
 
 const Toast = createContext(() => {})
 export const useToast = () => useContext(Toast)
@@ -65,3 +66,8 @@ export function Ring({ value, size = 120, width = 14, children, label, plain }) 
     </span>
   )
 }
+
+/** Marks anything that would need a real service: AI, SMS or payments. */
+export const Sim = ({ children = 'Simulated' }) => <span className="sim"><FlaskConical size={16} aria-hidden />{children}</span>
+/** An SMS the platform would send. Nothing leaves the browser. */
+export const Sms = ({ to, children }) => <div className="sms"><p className="bubble">{children}</p><p className="label"><Sim>Simulated SMS</Sim>{to && <> to {to}</>}</p></div>

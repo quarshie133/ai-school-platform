@@ -1,17 +1,19 @@
-import { classes, DIVISIONS } from '../data.js'
+import { DIVISIONS } from '../data.js'
+import { useSchool } from '../school.js'
 
 /* The school drawn like the real one in East Legon: green wing, white window frames, cream tower, tall cypress trees.
    Each window is a class and each dot is a student. */
 // High School is on top and Pre-school is on the ground floor. Three rooms to a floor, four for High School.
 const WINGS = [...DIVISIONS].reverse().map(({ name, classes: c }) => ({ name, floors: c.length > 4 ? [c.slice(3), c.slice(0, 3)] : [c] }))
 const short = (n) => n.replace(' Grade', '').replace('Kindergarten', 'Kinder')
-const find = (n) => classes.find((c) => c.name === n)
 
 const Tree = ({ className }) => (
   <svg className={'tree ' + className} viewBox="0 0 60 260" aria-hidden><path d="M30 0c10 40 20 90 21 140 1 40-6 70-21 80C15 210 8 180 9 140 10 90 20 40 30 0z" /><path d="M27 215h6v45h-6z" className="trunk" /></svg>
 )
 
 export function Building({ mode, picked, onPick }) {
+  const { classes } = useSchool()
+  const find = (n) => classes.find((c) => c.name === n)
   const off = mode === 'Fees' ? 'debtors' : 'absent'
   return (
     <div className="scene" data-tour="building">

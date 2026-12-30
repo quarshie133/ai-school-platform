@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { Soon } from '../components/Ui.jsx'
+import { useSchool } from '../school.js'
 
 export default function StaffProfile() {
+  const { classes } = useSchool()
   return (
     <>
     <header><Link to="/admin/staff" className="soft">All staff</Link>
@@ -27,7 +29,7 @@ export default function StaffProfile() {
           <div className="head"><h2>4th Grade this semester</h2><Link to="/teacher/report">Class report</Link></div>
           <dl className="pairs" style={{ marginTop: '16px' }}>
             <div><dt>Students</dt><dd>31</dd></div>
-            <div><dt>Present today</dt><dd>30</dd></div>
+            <div><dt>Present today</dt><dd>{classes.find((c) => c.name === '4th Grade').present}</dd></div>
             <div><dt>Semester 1 class average</dt><dd>79.9%</dd></div>
             <div><dt>Attendance taken on time</dt><dd>30 of the last 30 days</dd></div></dl></section></div>
       <aside style={{ width: '320px' }} className="stack g48">
