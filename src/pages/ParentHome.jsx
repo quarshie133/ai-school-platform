@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Check, ChevronRight, House, MessageCircle } from 'lucide-react'
 import { ChildPick } from '../components/ChildPick.jsx'
 import { Homework } from '../components/Homework.jsx'
@@ -13,6 +13,8 @@ import { SUBJECT } from '../subjects.js'
 
 export default function ParentHome() {
   const [child, setChild] = useKept('child', 'Ama')
+  const asked = useSearchParams()[0].get('child') // an alert opens the child it is about
+  useEffect(() => { if (asked in CHILDREN) setChild(asked) }, [asked, setChild])
   const [day, setDay] = useState(null)
   const { owes, isIn, arrivedAt, pending } = useSchool()
   const who = child + ' Frimpong', here = isIn(who), left = owes(who)

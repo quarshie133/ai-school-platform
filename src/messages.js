@@ -1,4 +1,5 @@
 import raw from './data.json'
+import { stamp } from './clock.js'
 import { useKept } from './store.js'
 
 const NONE = []
@@ -21,6 +22,6 @@ export function useMessages(role) {
   return {
     threads, unread: threads.filter((t) => t.isNew).length,
     open: (t) => { if (t.isNew) setSeen((s) => ({ ...s, [role + t.child]: t.list.length })) },
-    send: (child, text) => setSent((s) => [...s, [child, pair.me, 'Now', text]]),
+    send: (child, text) => { const when = 'Fri 19 Feb, ' + stamp(); setSent((s) => [...s, [child, pair.me, when, text]]) },
   }
 }

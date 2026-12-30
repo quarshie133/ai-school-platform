@@ -11,7 +11,7 @@ keys = {'levels': '### Semester 2 fee', 'classes': '### Classes, attendance', 't
         'days': '### Whole school, last 30', 'ama': '### Ama Frimpong, 4th Grade', 'kofi': '### Kofi Frimpong, 8th Grade', 'news': '## Announcements',
         'register': '## 4th Grade register', 'maths': '## Quarter 3 math', 'subjects': '## 4th Grade subjects', 'timetable': '## 4th Grade timetable',
         'staff': '## Staff list', 'sms': '## SMS history', 'scale': '### Letter grades and GPA', 'terms': '## Semesters and quarters',
-        'kofiDay': '### Timetable, Friday 19', 'homework': '### Homework\n', 'amaHomework': '### Homework for Ama', 'messages': '## Messages between', 'gate': '### Gate cards today'}
+        'kofiDay': '### Timetable, Friday 19', 'homework': '### Homework\n', 'amaHomework': '### Homework for Ama', 'setHomework': '### Homework Ms. Owusu', 'messages': '## Messages between', 'gate': '### Gate cards today'}
 data = {k: table(h) for k, h in keys.items()}
 json.dump(data, open('src/data.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=0)
 if __name__ == '__main__':

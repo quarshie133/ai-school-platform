@@ -70,6 +70,13 @@ function Outer() {
   useHear(() => frame.current?.contentWindow, (m) => { if (m.at && m.at !== here) go(m.at, { replace: true }) })
   // The browser's back button can move this page without the frame, so pass it on.
   useEffect(() => { if (other && how === 'POP') tell(frame.current?.contentWindow, { go: here }) }, [other, how, here])
+  // Ctrl K also works when the frame doesn't have the focus.
+  useEffect(() => {
+    if (!other) return
+    const key = (e) => { const w = frame.current?.contentWindow; if (w && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); w.focus(); w.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'k', ctrlKey: true })) } }
+    addEventListener('keydown', key)
+    return () => removeEventListener('keydown', key)
+  }, [other])
   const move = (to) => other ? tell(frame.current?.contentWindow, { go: to }) : go(to)
 
   return (

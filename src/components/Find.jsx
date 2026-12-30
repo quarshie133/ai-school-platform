@@ -30,13 +30,14 @@ export function Find({ role, onClose }) {
   const list = (q.trim() ? all.filter((x) => flat(x.name + (x.hint ?? '') + (x.also ?? '')).includes(flat(q))) : all.filter((x) => x.page)).slice(0, 8)
   const pick = (x) => { onClose(); go(x.to) }
   const key = (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); return onClose() } // the browser would only empty the box
     const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]
     if (step && list.length) { e.preventDefault(); setAt((at + step + list.length) % list.length) }
     if (e.key === 'Enter' && list[at]) { e.preventDefault(); pick(list[at]) }
   }
   return (
     <Sheet title="Find" onClose={onClose} className="find">
-      <label className="field"><span className="with lead"><Search size={20} aria-hidden /><input autoFocus type="search" value={q} onChange={(e) => { setQ(e.target.value); setAt(0) }} onKeyDown={key} aria-label="Find" role="combobox" aria-expanded="true" aria-controls="found-list" aria-activedescendant={list[at] ? 'f' + at : undefined} autoComplete="off" placeholder={{ admin: 'A student, a teacher, a page', finance: 'A student or a page', gate: 'A page', teacher: 'A student or a page', parent: 'A subject, a teacher, a page', student: 'A subject or a page' }[role]} /></span></label>
+      <label className="field"><span className="with lead"><Search size={20} aria-hidden /><input data-first type="search" value={q} onChange={(e) => { setQ(e.target.value); setAt(0) }} onKeyDown={key} aria-label="Find" role="combobox" aria-expanded="true" aria-controls="found-list" aria-activedescendant={list[at] ? 'f' + at : undefined} autoComplete="off" placeholder={{ admin: 'A student, a teacher, a page', finance: 'A student or a page', gate: 'A page', teacher: 'A student or a page', parent: 'A subject, a teacher, a page', student: 'A subject or a page' }[role]} /></span></label>
       {list.length ? (
         <ul className="hits" id="found-list" role="listbox" aria-label="Results">{list.map((x, i) => (
           <li key={x.to + x.name} id={'f' + i} role="option" aria-selected={i === at} onPointerMove={() => setAt(i)} onClick={() => pick(x)}>

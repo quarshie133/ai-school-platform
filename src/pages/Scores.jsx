@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check } from 'lucide-react'
 import { Avatar, useToast } from '../components/Ui.jsx'
+import { stamp } from '../clock.js'
 import { maths, register } from '../data-scores.js'
 
 const COLS = [['Classwork', 20], ['Homework', 20], ['Quiz', 15], ['Project', 15]]
@@ -27,7 +28,7 @@ export default function Scores() {
             const sum = r.marks.reduce((t, v, k) => t + (bad(v, COLS[k][1]) ? 0 : Number(v)), 0)
             return <tr key={r.name}><td><span className="who"><Avatar name={r.name} size={36} /><span>{r.name}{w >= 0 && <small className="low">{COLS[w][0]} is out of {COLS[w][1]}</small>}</span></span></td>{r.marks.map((v, k) => <td key={k}><input className={bad(v, COLS[k][1]) ? 'cell bad' : 'cell'} inputMode="numeric" value={v} aria-invalid={bad(v, COLS[k][1])} aria-label={`${r.name}, ${COLS[k][0]}`} onChange={(e) => set(i, k, e.target.value.trim())} /></td>)}<td className="num"><b>{r.marks.some((v) => v !== '') && w < 0 ? sum : ''}</b></td></tr>
           })}</tbody></table></div>
-        <div className="tally"><p className={wrong ? 'low' : 'soft'} role="status">{wrong ? `${wrong} mark${wrong > 1 ? 's' : ''} to fix` : 'All marks fit'}</p><div className="btns">{!all && <button type="button" className="btn quiet small" onClick={() => setAll(true)}>Show all 31</button>}<button type="button" className="btn small" disabled={wrong > 0} onClick={() => say('Scores saved')}><Check size={20} aria-hidden />Save</button></div></div>
+        <div className="tally"><p className={wrong ? 'low' : 'soft'} role="status">{wrong ? `${wrong} mark${wrong > 1 ? 's' : ''} to fix` : 'All marks fit'}</p><div className="btns">{!all && <button type="button" className="btn quiet small" onClick={() => setAll(true)}>Show all 31</button>}<button type="button" className="btn small" disabled={wrong > 0} onClick={() => { stamp(); say('Scores saved') }}><Check size={20} aria-hidden />Save</button></div></div>
       </section>
       <p className="soft">The quarter exam, out of 30, is added from 16 March. <Link to="/teacher/scores/states">Loading, empty and error</Link></p>
     </>

@@ -3,12 +3,14 @@ import { RotateCcw, Send, Sparkles } from 'lucide-react'
 import { Sim } from '../components/Ui.jsx'
 import { guess, QUIZ, STEPS } from '../helper.js'
 import { useHomework } from '../homework.js'
+import { useClock } from '../clock.js'
 import { useKept } from '../store.js'
 
 const START = { log: [['ai', 'Hi Kofi. What do you need?']], picks: STEPS.menu({})[1], quiz: null }
 export default function Helper() {
   const { list } = useHomework('Kofi')
   const [{ log, picks, quiz }, setChat] = useKept('helper', START)
+  const now = useClock()
   const [text, setText] = useState('')
   const end = useRef()
   useEffect(() => { end.current.scrollTop = end.current.scrollHeight }, [log.length])
@@ -23,7 +25,7 @@ export default function Helper() {
       const told = `${ok ? 'Correct.' : `Not this time. It is ${QUIZ[quiz.set][quiz.i][1][right]}.`} ${why}`
       if (i < 3) { const q = ask(quiz.set, i); lines = [told, q.say]; next = q.picks; game = { ...quiz, i, score } }
       else { lines = [told, `You got ${score} of 3. ${score === 3 ? 'Full marks!' : 'Try again when you are ready.'}`]; next = [['Quiz me again', 'quiz'], ['Something else', 'menu']] }
-    } else { const [say, p] = STEPS[to]({ todo: list.filter((x) => !x.done) }); lines = [say]; next = p }
+    } else { const [say, p] = STEPS[to]({ now, todo: list.filter((x) => !x.done) }); lines = [say]; next = p }
     setChat((c) => ({ log: [...c.log, ['me', said], ...lines.map((l) => ['ai', l])], picks: next, quiz: game }))
   }
   const type = (e) => {

@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import raw from './data.json'
 import * as base from './data.js'
+import { stamp } from './clock.js'
 import { useKept } from './store.js'
 
 /* The school as it is right now. It starts from docs/sample-data.md, and every payment or check-in made in the demo
@@ -9,7 +10,6 @@ const NONE = [], CARDS = {}
 export const FAMILY = ['Ama Frimpong', 'Kofi Frimpong']
 const ARRIVED = Object.fromEntries(raw.gate)
 const HOME = raw.gate.filter(([, t]) => t === '–').map(([n]) => n)
-const clock = (from, add) => { const t = from + add, h = Math.floor(t / 60); return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}` }
 const receipt = (n) => 'AIS-R-' + String(646 + n).padStart(4, '0')
 
 // Everyone whose balance the sample data gives: the Students list, and the largest debtors.
@@ -54,8 +54,8 @@ export function useSchool() {
   const record = (parts, method, by) => {
     const good = parts.filter((p) => p.amount > 0)
     if (!good.length || good.some((p) => p.amount > owes(p.name))) return null
-    const turn = new Set(paid.map((p) => p.time)).size
-    const list = good.map((p, i) => ({ id: receipt(paid.length + i), time: clock(15 * 60 + 32, turn), name: p.name, cls: HOME_ROOM[p.name] ?? now.accounts.find((a) => a.name === p.name).cls, method, amount: p.amount, by, left: owes(p.name) - p.amount }))
+    const time = stamp()
+    const list = good.map((p, i) => ({ id: receipt(paid.length + i), time, name: p.name, cls: HOME_ROOM[p.name] ?? now.accounts.find((a) => a.name === p.name).cls, method, amount: p.amount, by, left: owes(p.name) - p.amount }))
     setPaid((x) => [...x, ...list])
     return list
   }
@@ -68,9 +68,9 @@ export function useSchool() {
     ...now, paid, owes, record, share,
     familyOwes: FAMILY.reduce((t, n) => t + owes(n), 0),
     slips, waiting, pending: waiting.reduce((t, s) => t + s.amount, 0),
-    sendSlip: (slip) => setSlips((l) => [...l, { ...slip, id: 'S' + (l.length + 1), state: 'waiting' }]),
+    sendSlip: (slip) => { stamp(); setSlips((l) => [...l, { ...slip, id: 'S' + (l.length + 1), state: 'waiting' }]) },
     confirmSlip: (s) => { const list = record(share(s.amount), 'Bank', 'Mrs. Akosua Frimpong'); if (list) answer(s.id, 'paid', { receipts: list.map((p) => p.id) }); return list },
-    returnSlip: (s) => answer(s.id, 'returned'),
+    returnSlip: (s) => { stamp(); answer(s.id, 'returned') },
     gone, isIn: (n) => !gone.includes(n),
     mark: (n) => setGone((l) => l.includes(n) ? l.filter((x) => x !== n) : [...l, n]),
     arrivedAt: (n) => gone.includes(n) ? null : arrived.findLast((a) => a.name === n)?.time ?? (ARRIVED[n] !== '–' ? ARRIVED[n] : undefined),
@@ -88,8 +88,8 @@ export function useCards() {
   }
   return {
     card,
-    stop: (s) => setCards((c) => ({ ...c, [s.id]: { n: card(s).n, stopped: true } })),
-    renew: (s) => setCards((c) => ({ ...c, [s.id]: { n: card(s).n + 1, stopped: false } })),
+    stop: (s) => { stamp(); setCards((c) => ({ ...c, [s.id]: { n: card(s).n, stopped: true } })) },
+    renew: (s) => { stamp(); setCards((c) => ({ ...c, [s.id]: { n: card(s).n + 1, stopped: false } })) },
     /** Finds the student for a scanned or typed code, and says if that card still works. */
     read: (text) => {
       const m = text.trim().toUpperCase().match(/^(?:AIS-(?:27|DEMO)-)?(\d{4}(?:-\d+)?)$/)
@@ -110,12 +110,12 @@ export function useGate() {
     /** Returns the check-in, or null when the student is already in. Offline check-ins wait here. */
     checkIn: (name, byHand) => {
       if (!gone.includes(name) || queue.some((x) => x.name === name)) return null
-      const late = [...arrived, ...queue].filter((x) => ARRIVED[x.name] === '–').length
-      const one = { name, time: ARRIVED[name] !== '–' && ARRIVED[name] ? ARRIVED[name] : clock(8 * 60 + 20, late), byHand: !!byHand }
+      const now = stamp(), early = ARRIVED[name] // Ama's and Kofi's replayed scans keep their time
+      const one = { name, time: early && early !== '–' ? early : now, byHand: !!byHand }
       if (online) save([one]); else setQueue((q) => [...q, one])
       return one
     },
-    setOnline: (on) => { if (on && queue.length) { save(queue); setQueue([]) } setOnline(on) },
+    setOnline: (on) => { if (on && queue.length) { stamp(); save(queue); setQueue([]) } setOnline(on) },
     /** Demo only: back to the start of the morning for the two Frimpong children. */
     replay: () => {
       setQueue((q) => q.filter((x) => !FAMILY.includes(x.name)))

@@ -55,6 +55,7 @@ Mr. Daniel Tetteh Quaye sees fees pages only.
 | teacher-03-scores-states | Enter scores: loading, empty and error | the three states | Ready for review |
 | teacher-04-class-report | Class report | how the class did | Ready for review |
 | `/teacher/notes` | Lesson notes | quarter, week, class and subject, then a draft to edit, save and print | Ready for review |
+| `/teacher/homework` | Homework | set homework, see how many have handed it in, edit or delete; the class's parents see it | Ready for review |
 | `/teacher/messages` | Messages | conversations with parents | Ready for review |
 
 ## Parent (phone and desktop)
@@ -85,7 +86,8 @@ Mr. Daniel Tetteh Quaye sees fees pages only.
 - **What's new:** the bell. The yellow dot goes away once it is opened.
 - **Menu:** on the left on a desktop, on top on a tablet, at the bottom on a phone. Admin's less used pages sit behind More on small screens.
 - **Simulated:** AI, SMS, payments and the card scanner carry a "Simulated" label.
-- Payments, check-ins, stopped cards, lesson notes, messages and ticked homework are kept while the browser tab is open, so what one role does shows up for the other. "Start the demo over" on the start page clears it.
+- **Demo clock:** one clock for all roles, from 8:20 am, a minute further with each action.
+- Payments, check-ins, stopped cards, lesson notes, messages, set homework and ticked homework are kept while the browser tab is open, so what one role does shows up for the other. "Start the demo over" on the start page clears it.
 
 ## Left out of this brief
 

@@ -1,4 +1,4 @@
-import { Bell, Building2, CalendarCheck, CreditCard, FileCheck, GraduationCap, Hand, LayoutGrid, MessageCircle, MousePointerClick, PenLine, NotebookPen, Receipt, RotateCcw, ScanLine, ScrollText, Search, Sparkles, ToggleLeft, Users, Wallet, Wifi } from 'lucide-react'
+import { Bell, BookOpenCheck, Building2, CalendarCheck, CreditCard, FileCheck, GraduationCap, Hand, LayoutGrid, MessageCircle, MousePointerClick, PenLine, NotebookPen, Receipt, RotateCcw, ScanLine, ScrollText, Search, Sparkles, ToggleLeft, Users, Wallet, Wifi } from 'lucide-react'
 
 // Each stop names a page and the data-tour element to light up there.
 export const TOURS = {
@@ -29,6 +29,7 @@ export const TOURS = {
     { path: '/teacher/attendance', target: 'register', icon: Hand, title: 'One tap', text: 'Everyone starts as present. Tap only the students who are away.' },
     { path: '/teacher/scores', target: 'scores', icon: PenLine, title: 'Type the marks', text: 'A mark that is too high turns red before you save.' },
     { path: '/teacher/notes', target: 'note', icon: NotebookPen, title: 'Plan a lesson', text: 'Pick a week and a subject, then change the draft as you like.' },
+    { path: '/teacher/homework', target: 'homework', icon: BookOpenCheck, title: 'Set homework', text: 'Parents see it at once. The bar shows how much has come in.' },
     { path: '/teacher/report', target: 'heat', icon: GraduationCap, title: 'Spot who needs help', text: 'Yellow marks are the ones to look at first.' },
     { path: '/teacher/messages', target: 'nav', icon: MessageCircle, title: 'Talk to parents', text: 'Messages from home arrive here, not on your own phone.' },
   ],

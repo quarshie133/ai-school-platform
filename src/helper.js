@@ -1,10 +1,21 @@
+import { CHILDREN } from './children.js'
+import { clockText, minutes } from './clock.js'
+
 /* Kofi's study helper. Every answer is written in advance: a concept, not a live AI.
    A choice is [words on the button, name of the next step]. It gives hints, never finished homework. */
 const MENU = [['My next lesson', 'next'], ['My homework', 'homework'], ['Explain a topic', 'explain'], ['Quiz me', 'quiz']]
 const BACK = [['Quiz me on this', 'quiz'], ['Something else', 'menu']]
+// Lesson times are written '1:15–2:15'. School runs from 8 to 3.
+const at = (t) => { const h = parseInt(t, 10); return minutes(`${t} ${h > 7 && h < 12 ? 'am' : 'pm'}`) }
+const DAY = CHILDREN.Kofi.lessons.map((l) => ({ ...l, from: at(l.time.split('–')[0]), to: at(l.time.split('–')[1]) }))
+function nextLesson(now) {
+  const next = DAY.find((l) => l.from > now), last = DAY[DAY.length - 1]
+  if (next) return `Your next lesson is ${next.subject === 'ELA' ? 'English Language Arts' : next.subject} with ${next.teacher}, today at ${clockText(next.from)}.`
+  return `${now < last.to ? `${last.subject} is your last lesson today.` : 'School is over for today.'} Your next lesson is Math with Mr. Selorm Agbeko, on Monday 22 February at 8:00 am. Bring your five equations.`
+}
 export const STEPS = {
   menu: () => ['What do you need, Kofi?', MENU],
-  next: () => ['School is over for today. Your next lesson is Math with Mr. Selorm Agbeko, on Monday 22 February at 8:00 am. Bring your five equations.', [['Help me with equations', 'eq1'], ['My homework', 'homework']]],
+  next: ({ now }) => [nextLesson(now), [['Help me with equations', 'eq1'], ['My homework', 'homework']]],
   homework: ({ todo }) => todo.length
     ? [`You have ${todo.length} to hand in. ${todo.map((x) => `${x.subject}: ${x.task}, due ${x.due.replace(' 2027', '')}.`).join(' ')} I can help you start, but the answers must be yours.`, [...todo.map((x) => [`Start ${x.subject}`, x.subject === 'Science' ? 'heart1' : 'eq1']), ['Something else', 'menu']]]
     : ['You have done all your homework. Well done!', [['Quiz me', 'quiz'], ['Explain a topic', 'explain']]],

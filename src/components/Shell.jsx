@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Bell, CalendarCheck, CalendarDays, ClipboardList, Ellipsis, FileCheck, GraduationCap, House, IdCard, LayoutDashboard, LogOut, Megaphone, MessageCircle, Newspaper, NotebookPen, PenLine, Receipt, ScanLine, School, Search, Settings, Sparkles, UserPlus, Users, UsersRound, Wallet } from 'lucide-react'
+import { Bell, BookOpenCheck, CalendarCheck, CalendarDays, ClipboardList, Ellipsis, FileCheck, GraduationCap, House, IdCard, LayoutDashboard, LogOut, Megaphone, MessageCircle, Newspaper, NotebookPen, PenLine, Receipt, ScanLine, School, Search, Settings, Sparkles, UserPlus, Users, UsersRound, Wallet } from 'lucide-react'
 import { TourOffer } from './Tour.jsx'
 import { Avatar } from './Ui.jsx'
 import { Alerts, useAlerts } from './Alerts.jsx'
@@ -19,7 +19,7 @@ export const NAV = {
   ],
   finance: [{ name: 'Today', to: '/finance', Icon: LayoutDashboard }, { name: 'Take payment', short: 'Take', to: '/finance/record', Icon: Receipt }, { name: 'Bank slips', short: 'Slips', to: '/finance/slips', Icon: FileCheck }, { name: 'Balances', short: 'Owed', to: '/finance/balances', Icon: Wallet }, { name: 'Fee structure', short: 'Fees', to: '/finance/fees', Icon: ClipboardList }],
   gate: [{ name: 'Check in', to: '/gate', Icon: ScanLine }, { name: 'Arrivals', to: '/gate/today', Icon: UsersRound }],
-  teacher: [{ name: 'Dashboard', short: 'Home', to: '/teacher', Icon: LayoutDashboard }, { name: 'Attendance', short: 'Register', to: '/teacher/attendance', Icon: CalendarCheck }, { name: 'Scores', to: '/teacher/scores', Icon: PenLine }, { name: 'Lesson notes', short: 'Notes', to: '/teacher/notes', Icon: NotebookPen }, { name: 'Class report', to: '/teacher/report', Icon: GraduationCap, more: true }, { name: 'Messages', short: 'Chat', to: '/teacher/messages', Icon: MessageCircle }],
+  teacher: [{ name: 'Dashboard', short: 'Home', to: '/teacher', Icon: LayoutDashboard }, { name: 'Attendance', short: 'Register', to: '/teacher/attendance', Icon: CalendarCheck }, { name: 'Scores', to: '/teacher/scores', Icon: PenLine }, { name: 'Lesson notes', short: 'Notes', to: '/teacher/notes', Icon: NotebookPen }, { name: 'Homework', to: '/teacher/homework', Icon: BookOpenCheck, more: true }, { name: 'Class report', to: '/teacher/report', Icon: GraduationCap, more: true }, { name: 'Messages', short: 'Chat', to: '/teacher/messages', Icon: MessageCircle }],
   parent: [{ name: 'Home', to: '/parent', Icon: House }, { name: 'Fees', to: '/parent/fees', Icon: Wallet }, { name: 'Results', to: '/parent/results', Icon: GraduationCap }, { name: 'News', to: '/parent/news', Icon: Newspaper }, { name: 'Messages', short: 'Chat', to: '/parent/messages', Icon: MessageCircle }],
   student: [{ name: 'Today', to: '/student', Icon: House }, { name: 'Results', to: '/student/results', Icon: GraduationCap }, { name: 'Study helper', short: 'Helper', to: '/student/helper', Icon: Sparkles }, { name: 'My card', short: 'Card', to: '/student/card', Icon: IdCard }, { name: 'News', to: '/student/news', Icon: Newspaper }],
 }
@@ -56,7 +56,7 @@ export function Desk({ role }) {
         <aside className="side">
           <div className="bar">
             <p className="school"><span className="long">American International School, Ghana</span><span className="short">AIS</span></p>
-            <button type="button" className="finder" data-tour="find" onClick={() => setOpen('find')} aria-label="Find"><Search size={20} aria-hidden /><span>Find</span></button>
+            <button type="button" className="finder" data-tour="find" onClick={(e) => { e.currentTarget.focus(); setOpen('find') }} aria-label="Find"><Search size={20} aria-hidden /><span>Find</span></button>
             <button type="button" className="round bell" data-tour="alerts" onClick={() => { setOpen('alerts'); alerts.markSeen() }} aria-label={alerts.fresh ? 'What’s new, unread' : 'What’s new'}><Bell size={20} aria-hidden />{alerts.fresh && <i className="ping" />}</button>
             <button type="button" className="mini" onClick={() => setOpen('more')} aria-label="You and sign out"><Avatar name={me} size={44} /></button>
           </div>

@@ -5,7 +5,9 @@ import { Building } from '../components/Building.jsx'
 import { METHOD, Money } from '../components/Money.jsx'
 import { Avatar, Ring, Seg } from '../components/Ui.jsx'
 import { cedis, events } from '../data.js'
+import { clockText, minutes, useClock } from '../clock.js'
 import { useSchool } from '../school.js'
+import { useKept } from '../store.js'
 
 const EVENT = { exam: PenLine, flag: Flag, people: Users }
 
@@ -30,20 +32,24 @@ function Inside({ name, mode, clear }) {
   )
 }
 
-const mins = (t) => { const [, h, m, p] = t.match(/(\d+):(\d+) (am|pm)/); return ((h % 12) + (p === 'pm' ? 12 : 0)) * 60 + +m }
 const OTHER = [
-  { time: '8:05 am', who: 'Ms. Abena Serwaa Owusu', what: 'Took 4th Grade attendance', Icon: CalendarCheck, to: '/teacher/attendance' },
-  { time: '11:20 am', who: 'Nana Akua Sarpong', what: 'Applied for Kindergarten', Icon: UserPlus, to: '/admin/admissions' },
-  { time: '12:40 pm', who: 'Mr. Samuel Nii Laryea', what: 'Sent the Ghana Day SMS', Icon: Bell, to: '/admin/announcements' },
+  { time: '7:45 am', who: 'Nana Akua Sarpong', what: 'Applied for Kindergarten', Icon: UserPlus, to: '/admin/admissions' },
+  { time: '8:12 am', who: 'Mr. Samuel Nii Laryea', what: 'Sent the Ghana Day SMS', Icon: Bell, to: '/admin/announcements' },
 ]
-const FROM = 7 * 60, TO = 16 * 60
 
 function Day() {
   const { payments, arrived, today } = useSchool()
+  const now = useClock()
+  const [took] = useKept('register', '8:05 am')
   const pins = [
     ...payments.map((x) => ({ time: x.time, who: x.name, what: `${x.cls}, ${cedis(x.amount)} by ${x.method}`, amount: x.amount, Icon: METHOD[x.method], to: '/admin/fees/record' })),
     ...arrived.map((x) => ({ time: x.time, who: x.name, what: 'Checked in at the gate', Icon: ScanLine, to: '/admin/students' })), ...OTHER,
-  ].sort((a, b) => mins(a.time) - mins(b.time))
+    { time: took, who: 'Ms. Abena Serwaa Owusu', what: 'Took 4th Grade attendance', Icon: CalendarCheck, to: '/teacher/attendance' },
+  ].sort((a, b) => minutes(a.time) - minutes(b.time))
+  // The line covers the day so far, in whole half hours.
+  const from = Math.floor((minutes(pins[0].time) - 1) / 30) * 30, to = Math.ceil(now / 30) * 30, long = to - from
+  const step = long <= 60 ? 15 : long <= 120 ? 30 : long <= 240 ? 60 : 120
+  const hours = Array.from({ length: Math.floor(long / step) + 1 }, (_, k) => from + k * step)
   const [i, setI] = useState(pins.length - 1)
   const p = pins[i] ?? pins.at(-1)
   return (
@@ -54,11 +60,11 @@ function Day() {
           const size = x.amount ? 34 + Math.sqrt(x.amount) * 0.62 : 48
           return (
             <button key={k} type="button" className={x.amount ? 'pin coin' : 'pin'} aria-pressed={k === i} aria-label={`${x.time}, ${x.who}, ${x.what}`} onClick={() => setI(k)} onPointerEnter={() => setI(k)}
-              style={{ left: `${((mins(x.time) - FROM) / (TO - FROM)) * 100}%`, width: size, height: size, '--lift': k % 2 ? '64px' : '8px' }}><x.Icon size={20} aria-hidden /></button>
+              style={{ left: `${((minutes(x.time) - from) / long) * 100}%`, width: size, height: size, '--lift': k % 2 ? '64px' : '8px' }}><x.Icon size={20} aria-hidden /></button>
           )
         })}
       </div>
-      <div className="hours">{[7, 9, 11, 1, 3].map((h, k) => <span key={h} style={{ left: `${(k * 120 / (TO - FROM)) * 100}%` }}>{h} {k < 3 ? 'am' : 'pm'}</span>)}</div>
+      <div className="hours">{hours.map((t) => <span key={t} style={{ left: `${((t - from) / long) * 100}%` }}>{clockText(t)}</span>)}</div>
       <Link to={p.to} className="found" aria-live="polite"><Avatar name={p.who} /><div className="grow"><p>{p.who}</p><p className="soft">{p.what}</p></div><span className="soft">{p.time}</span></Link>
     </section>
   )

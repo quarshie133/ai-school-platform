@@ -340,7 +340,7 @@
 ],
 [
 "AIS-R-0639",
-"8:10 am",
+"7:41 am",
 "Kwesi Ansah",
 "2nd Grade",
 "MoMo",
@@ -348,7 +348,7 @@
 ],
 [
 "AIS-R-0640",
-"8:52 am",
+"7:50 am",
 "Rahinatu Iddrisu",
 "7th Grade",
 "Bank",
@@ -356,7 +356,7 @@
 ],
 [
 "AIS-R-0641",
-"9:35 am",
+"7:54 am",
 "Dela Agbenyega",
 "Kindergarten",
 "MoMo",
@@ -364,7 +364,7 @@
 ],
 [
 "AIS-R-0642",
-"10:20 am",
+"7:58 am",
 "Maame Esi Quansah",
 "9th Grade",
 "Card",
@@ -372,7 +372,7 @@
 ],
 [
 "AIS-R-0643",
-"11:48 am",
+"8:02 am",
 "Kojo Antwi-Danso",
 "5th Grade",
 "Cash",
@@ -380,7 +380,7 @@
 ],
 [
 "AIS-R-0644",
-"1:15 pm",
+"8:09 am",
 "Adjoa Nyarko",
 "6th Grade",
 "MoMo",
@@ -388,7 +388,7 @@
 ],
 [
 "AIS-R-0645",
-"2:05 pm",
+"8:16 am",
 "Kofi Frimpong",
 "8th Grade",
 "MoMo",
@@ -507,29 +507,29 @@
 ],
 "activity": [
 [
-"2:05 pm",
+"8:16 am",
 "Kofi Frimpong, 8th Grade: GH₵ 600.00 received by MoMo",
 "Mrs. Akosua Frimpong"
 ],
 [
-"1:15 pm",
-"Adjoa Nyarko, 6th Grade: GH₵ 650.00 received by MoMo",
-"Mr. Prince Nyarko"
-],
-[
-"12:40 pm",
+"8:12 am",
 "Ghana Day SMS sent to all guardians",
 "Mr. Samuel Nii Laryea"
 ],
 [
-"11:20 am",
-"New application: Nana Akua Sarpong, Kindergarten",
-"Admissions"
+"8:09 am",
+"Adjoa Nyarko, 6th Grade: GH₵ 650.00 received by MoMo",
+"Mr. Prince Nyarko"
 ],
 [
 "8:05 am",
 "4th Grade attendance taken: 30 of 31 present",
 "Ms. Abena Serwaa Owusu"
+],
+[
+"7:45 am",
+"New application: Nana Akua Sarpong, Kindergarten",
+"Admissions"
 ]
 ],
 "days": [
@@ -1470,7 +1470,7 @@
 ],
 "sms": [
 [
-"19 Feb, 12:40 pm",
+"19 Feb, 8:12 am",
 "Ghana Day",
 "All guardians",
 298,
@@ -1670,6 +1670,22 @@
 "Handed in"
 ]
 ],
+"setHomework": [
+[
+"4th Grade",
+"English Language Arts",
+"Read chapter 4 and write five sentences",
+"Mon 22 Feb 2027",
+6
+],
+[
+"4th Grade",
+"Science",
+"Draw the parts of a plant",
+"Fri 19 Feb 2027",
+27
+]
+],
 "messages": [
 [
 "Ama Frimpong",
@@ -1686,7 +1702,7 @@
 [
 "Ama Frimpong",
 "Ms. Abena Serwaa Owusu",
-"Fri 19 Feb, 2:50 pm",
+"Fri 19 Feb, 7:55 am",
 "Please help her practice ten French greetings before Wednesday."
 ],
 [

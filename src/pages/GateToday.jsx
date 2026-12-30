@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import { CloudOff, Phone } from 'lucide-react'
 import { Portrait } from '../components/Portrait.jsx'
+import { minutes } from '../clock.js'
 import { useGate, useSchool } from '../school.js'
 
-const mins = (t) => { const [, h, m] = t.match(/(\d+):(\d+)/); return h * 60 + +m }
 export default function GateToday() {
   const { school, students, arrivedAt, isIn } = useSchool()
   const { queue } = useGate()
   const away = students.filter((s) => !isIn(s.name) && !queue.some((q) => q.name === s.name))
-  const list = [...students.filter((s) => isIn(s.name)).map((s) => ({ s, time: arrivedAt(s.name) })), ...queue.flatMap((q) => { const s = students.find((x) => x.name === q.name); return s ? [{ s, time: q.time, wait: true }] : [] })].sort((a, b) => mins(b.time) - mins(a.time))
+  const list = [...students.filter((s) => isIn(s.name)).map((s) => ({ s, time: arrivedAt(s.name) })), ...queue.flatMap((q) => { const s = students.find((x) => x.name === q.name); return s ? [{ s, time: q.time, wait: true }] : [] })].sort((a, b) => minutes(b.time) - minutes(a.time))
   return (
     <>
       <header className="head"><div><p className="soft">{school.present} in, {school.absent} away</p><h1>Arrivals</h1></div></header>

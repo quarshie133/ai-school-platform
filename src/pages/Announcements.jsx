@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Flag, PenLine, School, Send, UserCog, Users, Wallet } from 'lucide-react'
 import { Seg, Sim, useToast } from '../components/Ui.jsx'
+import { stamp } from '../clock.js'
 import { sms } from '../data.js'
 
 const READY = {
@@ -24,7 +25,7 @@ export default function Announcements() {
     <>
       <header className="head"><h1>Tell parents</h1><Sim>Simulated SMS</Sim></header>
       <div className="cols fold">
-        <form className="grow stack g32" onSubmit={(e) => { e.preventDefault(); say(`Simulated. This would go to ${TO[to]} people.`) }}>
+        <form className="grow stack g32" onSubmit={(e) => { e.preventDefault(); stamp(); say(`Simulated. This would go to ${TO[to]} people.`) }}>
           <div className="ready" role="group" aria-label="Start from">{Object.entries(READY).map(([k, [I, t]]) => <button key={k} type="button" aria-pressed={pick === k} onClick={() => { setPick(k); setText(t) }}><I size={28} aria-hidden />{k}</button>)}</div>
           <label className="field" data-tour="message"><span className="label">Message</span><textarea value={text} onChange={(e) => { setText(e.target.value); setPick(null) }} /><span className="label">{text.length} letters, {parts} SMS each</span></label>
           <div className="field"><span className="label">Send to</span><Seg options={Object.keys(TO)} icons={{ Everyone: Users, '11th and 12th': School, Staff: UserCog }} value={to} onChange={setTo} label="Send to" /></div>

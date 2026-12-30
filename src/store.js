@@ -3,14 +3,14 @@ import { useCallback, useSyncExternalStore } from 'react'
 // Shared by every role and by both views, for as long as the browser tab is open.
 // So a message sent as the parent is waiting when you switch to the teacher.
 const cache = new Map()
-const read = (key, start) => {
+export const read = (key, start) => {
   let raw = null
   try { raw = sessionStorage.getItem('ais-' + key) } catch { /* private window */ }
   if (raw === null) { const c = cache.get(key); return c && c.raw === undefined ? c.value : start }
   if (cache.get(key)?.raw !== raw) cache.set(key, { raw, value: JSON.parse(raw) })
   return cache.get(key).value
 }
-const write = (key, value) => {
+export const write = (key, value) => {
   try { sessionStorage.setItem('ais-' + key, JSON.stringify(value)) } catch { cache.set(key, { value }) }
   dispatchEvent(new Event('ais-kept'))
 }

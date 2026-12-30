@@ -41,6 +41,7 @@ import FinanceHome from './pages/FinanceHome.jsx'
 import Slips from './pages/Slips.jsx'
 import Gate from './pages/Gate.jsx'
 import GateToday from './pages/GateToday.jsx'
+import HomeworkSet from './pages/HomeworkSet.jsx'
 import Notes from './pages/Notes.jsx'
 import Helper from './pages/Helper.jsx'
 import { Cards, MyCard } from './pages/Cards.jsx'
@@ -50,7 +51,7 @@ const page = (path, handle, Page) => ({ path, handle, element: <Page /> })
 const ADMIN = [page('/admin', 'Dashboard', AdminDashboard), page('/admin/students', 'Students', Students), page('/admin/students/states', 'Students: loading, empty and error', StudentStates), page('/admin/students/ama', 'Student profile', StudentProfile), page('/admin/students/card', 'Student ID card', Cards), page('/admin/admissions', 'New student', Admissions), page('/admin/staff', 'Staff', Staff), page('/admin/staff/owusu', 'Staff profile', StaffProfile), page('/admin/classes', 'Classes and subjects', Classes), page('/admin/fees', 'Fees: structure', FeeStructure), page('/admin/fees/record', 'Fees: take payment', RecordPayment), page('/admin/fees/balances', 'Fees: balances', Balances), page('/admin/results', 'Report card', ReportCard), page('/admin/timetable', 'Timetable', Timetable), page('/admin/announcements', 'Announcements and SMS', Announcements), page('/admin/settings', 'Settings', Settings)]
 const FINANCE = [page('/finance', 'Today', FinanceHome), page('/finance/record', 'Take payment', RecordPayment), page('/finance/slips', 'Bank slips', Slips), page('/finance/balances', 'Balances', Balances), page('/finance/fees', 'Fee structure', FeeStructure)]
 const GATE = [page('/gate', 'Check in', Gate), page('/gate/today', 'Arrivals', GateToday)]
-const TEACHER = [page('/teacher', 'Dashboard', TeacherDashboard), page('/teacher/attendance', 'Attendance', Attendance), page('/teacher/scores', 'Enter scores', Scores), page('/teacher/scores/states', 'Scores: loading, empty and error', ScoreStates), page('/teacher/notes', 'Lesson notes', Notes), page('/teacher/report', 'Class report', ClassReport), page('/teacher/messages', 'Messages', () => <Messages role="teacher" />)]
+const TEACHER = [page('/teacher', 'Dashboard', TeacherDashboard), page('/teacher/attendance', 'Attendance', Attendance), page('/teacher/scores', 'Enter scores', Scores), page('/teacher/scores/states', 'Scores: loading, empty and error', ScoreStates), page('/teacher/notes', 'Lesson notes', Notes), page('/teacher/homework', 'Homework', HomeworkSet), page('/teacher/report', 'Class report', ClassReport), page('/teacher/messages', 'Messages', () => <Messages role="teacher" />)]
 const PARENT = [page('/parent', 'Home', ParentHome), page('/parent/fees', 'Pay fees', PayFees), page('/parent/results', 'Report card', ParentResults), page('/parent/news', 'Announcements', ParentNews), page('/parent/messages', 'Messages', () => <Messages role="parent" />)]
 const STUDENT = [page('/student', 'Today', StudentDay), page('/student/results', 'Report card', () => <ParentResults only="Kofi" />), page('/student/helper', 'Study helper', Helper), page('/student/card', 'ID card', MyCard), page('/student/news', 'Announcements', ParentNews)]
 const EXTRA = [['/parent/fees?step=waiting', 'Pay fees: waiting'], ['/parent/fees?step=failed', 'Pay fees: failed']]

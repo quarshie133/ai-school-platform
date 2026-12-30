@@ -19,11 +19,12 @@ To confirm with the school: the 2026-2027 handbook, real fees, class sizes, and 
 
 ## The fixed date
 
-**Friday 19 February 2027, 3:30 pm.** Semester 2, Quarter 3, Week 6, 2026/2027 school year.
+**Friday 19 February 2027, 8:20 am.** Semester 2, Quarter 3, Week 6, 2026/2027 school year.
 
 - Every screen shows this date.
-- Balances are the **closing balances at 3:30 pm**, after both of the family's payments that day.
-- The app opens on those closing balances. Payments taken in the demo come after them: the first is receipt AIS-R-0646 at 3:32 pm, and each one adds a receipt number and a minute. They change the totals on every role's screens until the browser tab is closed.
+- Balances are the **balances at 8:20 am**, after both of the family's payments that morning.
+- **One demo clock** (`src/clock.js`) runs for every role. It starts at 8:20 am, and each action moves it on one minute: a payment, a bank slip, a check-in, a message, homework, saved attendance and so on. Nothing on a screen is later than the clock. "Start the demo over" puts it back to 8:20 am.
+- The app opens on those balances. Payments taken in the demo come after them: the first is receipt AIS-R-0646, stamped with the clock. They change the totals on every role's screens until the browser tab is closed.
 - Semester 2 runs from Tuesday 12 January to Thursday 3 June 2027. The last 30 school days are 17 and 18 December, then 12 January to 19 February without Friday 5 February, a staff training day.
 
 ## School
@@ -160,13 +161,13 @@ These are the eight largest balances. No other student owes more than 1,250.
 | Receipt | Time | Student | Class | Method | Amount |
 |---|---|---|---|---|---:|
 | AIS-R-0638 | 7:36 am | Ama Frimpong | 4th Grade | Cash | 500 |
-| AIS-R-0639 | 8:10 am | Kwesi Ansah | 2nd Grade | MoMo | 700 |
-| AIS-R-0640 | 8:52 am | Rahinatu Iddrisu | 7th Grade | Bank | 1,900 |
-| AIS-R-0641 | 9:35 am | Dela Agbenyega | Kindergarten | MoMo | 450 |
-| AIS-R-0642 | 10:20 am | Maame Esi Quansah | 9th Grade | Card | 1,000 |
-| AIS-R-0643 | 11:48 am | Kojo Antwi-Danso | 5th Grade | Cash | 300 |
-| AIS-R-0644 | 1:15 pm | Adjoa Nyarko | 6th Grade | MoMo | 650 |
-| AIS-R-0645 | 2:05 pm | Kofi Frimpong | 8th Grade | MoMo | 600 |
+| AIS-R-0639 | 7:41 am | Kwesi Ansah | 2nd Grade | MoMo | 700 |
+| AIS-R-0640 | 7:50 am | Rahinatu Iddrisu | 7th Grade | Bank | 1,900 |
+| AIS-R-0641 | 7:54 am | Dela Agbenyega | Kindergarten | MoMo | 450 |
+| AIS-R-0642 | 7:58 am | Maame Esi Quansah | 9th Grade | Card | 1,000 |
+| AIS-R-0643 | 8:02 am | Kojo Antwi-Danso | 5th Grade | Cash | 300 |
+| AIS-R-0644 | 8:09 am | Adjoa Nyarko | 6th Grade | MoMo | 650 |
+| AIS-R-0645 | 8:16 am | Kofi Frimpong | 8th Grade | MoMo | 600 |
 | **Total** | | | | | **6,100** |
 
 By method today: MoMo 2,400, Bank 1,900, Card 1,000, Cash 800. The day opened with 544,800 collected and 78,900 outstanding.
@@ -192,10 +193,10 @@ Invoice numbers: Ama AIS-INV-S2-0147, Kofi AIS-INV-S2-0082. Both issued 12 Janua
 | 19 Feb 2027 | AIS-R-0638 | Ama | Cash | 750 | 500 | 250 |
 | 19 Feb 2027 | AIS-R-0645 | Kofi | MoMo | 900 | 600 | 300 |
 
-**Closing balances: Ama 250, Kofi 300, family 550.** Paid by the family so far: 2,900.
+**Balances now: Ama 250, Kofi 300, family 550.** Paid by the family so far: 2,900.
 
 - **At the desk:** Mrs. Frimpong pays 500 cash for Ama at the finance desk at 7:36 am. Received by Mr. Daniel Tetteh Quaye.
-- **On her phone:** she pays 600 for Kofi by MoMo at 2:05 pm. No transaction fee is shown.
+- **On her phone:** she pays 600 for Kofi by MoMo at 8:16 am. No transaction fee is shown.
 
 ### SMS texts
 
@@ -226,11 +227,11 @@ Twelve students for the Students screen, most recently updated first. Phone numb
 
 | Time | What happened | By |
 |---|---|---|
-| 2:05 pm | Kofi Frimpong, 8th Grade: GH₵ 600.00 received by MoMo | Mrs. Akosua Frimpong |
-| 1:15 pm | Adjoa Nyarko, 6th Grade: GH₵ 650.00 received by MoMo | Mr. Prince Nyarko |
-| 12:40 pm | Ghana Day SMS sent to all guardians | Mr. Samuel Nii Laryea |
-| 11:20 am | New application: Nana Akua Sarpong, Kindergarten | Admissions |
+| 8:16 am | Kofi Frimpong, 8th Grade: GH₵ 600.00 received by MoMo | Mrs. Akosua Frimpong |
+| 8:12 am | Ghana Day SMS sent to all guardians | Mr. Samuel Nii Laryea |
+| 8:09 am | Adjoa Nyarko, 6th Grade: GH₵ 650.00 received by MoMo | Mr. Prince Nyarko |
 | 8:05 am | 4th Grade attendance taken: 30 of 31 present | Ms. Abena Serwaa Owusu |
+| 7:45 am | New application: Nana Akua Sarpong, Kindergarten | Admissions |
 
 Two applications are waiting for a decision.
 
@@ -285,7 +286,7 @@ The twelve students on the Students list, plus Kwabena Amoah, who is at home wit
 | Nhyira Osei-Tutu | – |
 | Kwabena Amoah | – |
 
-- **Checking in late:** the first late arrival is stamped 8:20 am, then one minute later each time.
+- **Checking in late:** a late arrival is stamped with the demo clock, which starts at 8:20 am.
 - **Replay 7:08 am:** a demo button that sets Ama and Kofi back to not arrived, so their check-in can be shown. The school then has 345 in and 19 away until they are scanned.
 - **Offline:** scans made offline wait on the tablet. Other screens and the SMS change only once the tablet is back online.
 - **SMS:** "AIS: [Student] arrived at school at [time] on Fri 19 Feb 2027." Nothing is really sent.
@@ -454,9 +455,18 @@ The student is Kofi Frimpong, 8th Grade. He signs in with his admission number.
 | French | Practice ten greetings out loud | Wed 24 Feb 2027 | Not started |
 | Science | Draw the parts of a plant | Fri 19 Feb 2027 | Handed in |
 
+### Homework Ms. Owusu has set
+
+Her Homework page opens with these. Ama's page shows the 4th Grade ones, and the French from Mrs. Konadu. Homework set in the demo starts at 0 handed in. Any file is a sample name only.
+
+| Class | Subject | Title | Due | Handed in |
+|---|---|---|---|---:|
+| 4th Grade | English Language Arts | Read chapter 4 and write five sentences | Mon 22 Feb 2027 | 6 |
+| 4th Grade | Science | Draw the parts of a plant | Fri 19 Feb 2027 | 27 |
+
 ### Next lesson
 
-School is over at 3:30 pm on Friday, so Kofi's next lesson is Monday 22 February, 8:00 am: Mathematics with Mr. Selorm Agbeko.
+The study helper reads the demo clock. At 8:20 am Kofi's next lesson is English Language Arts with Mrs. Gifty Amankwah at 9:00 am. After the last lesson has started at 2:15 pm, it is Monday 22 February, 8:00 am: Mathematics with Mr. Selorm Agbeko.
 
 ### AI study helper
 
@@ -593,7 +603,7 @@ One conversation per child. Mrs. Esi Amoah is Kwabena Amoah's mother.
 |---|---|---|---|
 | Ama Frimpong | Ms. Abena Serwaa Owusu | Thu 18 Feb, 3:20 pm | Ama read to the whole class today. Everyone could hear her. |
 | Ama Frimpong | Mrs. Akosua Frimpong | Thu 18 Feb, 5:05 pm | Thank you! She practiced all week. |
-| Ama Frimpong | Ms. Abena Serwaa Owusu | Fri 19 Feb, 2:50 pm | Please help her practice ten French greetings before Wednesday. |
+| Ama Frimpong | Ms. Abena Serwaa Owusu | Fri 19 Feb, 7:55 am | Please help her practice ten French greetings before Wednesday. |
 | Kofi Frimpong | Mr. Selorm Agbeko | Wed 17 Feb, 4:10 pm | Kofi helped two classmates with their equations today. |
 | Kofi Frimpong | Mrs. Akosua Frimpong | Wed 17 Feb, 6:30 pm | That is good news. Thank you. |
 | Kwabena Amoah | Mrs. Esi Amoah | Fri 19 Feb, 7:15 am | Kwabena has a cold. He is staying home today. |
@@ -605,7 +615,7 @@ The school has 298 guardians on its list; some have more than one child here.
 
 | Sent | Message | To | Guardians | Delivered |
 |---|---|---|---:|---:|
-| 19 Feb, 12:40 pm | Ghana Day | All guardians | 298 | 294 |
+| 19 Feb, 8:12 am | Ghana Day | All guardians | 298 | 294 |
 | 17 Feb, 9:15 am | IB assessments | 11th and 12th Grade guardians | 34 | 34 |
 | 15 Feb, 8:30 am | Semester 2 fees | Guardians with a balance | 104 | 102 |
 
@@ -628,8 +638,8 @@ If Mrs. Frimpong pays the family's last GH₵ 550 first, this is the result. The
 
 | Receipt | Time | Student | Balance before | Paid | Balance after |
 |---|---|---|---:|---:|---:|
-| AIS-R-0646 | 3:32 pm | Ama | 250 | 250 | 0 |
-| AIS-R-0647 | 3:32 pm | Kofi | 300 | 300 | 0 |
+| AIS-R-0646 | 8:20 am | Ama | 250 | 250 | 0 |
+| AIS-R-0647 | 8:20 am | Kofi | 300 | 300 | 0 |
 
 - **SMS:** "AIS: GHS 550.00 received for Ama and Kofi Frimpong. Receipts AIS-R-0646 and AIS-R-0647. Balance: GHS 0.00. Thank you."
 - **Whole school after it:** 551,450 collected, 72,250 outstanding, 94 debtors, 6,650 received today.
