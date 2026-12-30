@@ -2,9 +2,9 @@
    These values decide the look; taste/graphicalui is only the older reference.
    Colours come from the school's website. Type, shape and press values come from taste/graphicalui.
    The same values are design tokens in the Paper file "School platform – Design system". */
-@font-face { font-family: "Inter Tight"; font-weight: 400; src: url("./assets/fonts/InterTight-400.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Inter Tight"; font-weight: 500; src: url("./assets/fonts/InterTight-500.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Inter Tight"; font-weight: 600; src: url("./assets/fonts/InterTight-600.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Inter Tight"; font-weight: 400; src: url("./assets/fonts/InterTight-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter Tight"; font-weight: 500; src: url("./assets/fonts/InterTight-500.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter Tight"; font-weight: 600; src: url("./assets/fonts/InterTight-600.woff2") format("woff2"); font-display: swap; }
 
 :root {
   --color-page: #ffffff;
@@ -112,7 +112,7 @@ h3 { font-weight: 500; font-size: var(--text-body); line-height: 32px; letter-sp
 .days ol { display: flex; align-items: flex-end; gap: 4px; height: 100%; flex: 1; }
 .days li { position: relative; display: flex; align-items: flex-end; flex: 1; height: 100%; }
 .days li i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--color-forest); }
-.days li span { position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 0; padding: 4px 12px; border-radius: var(--radius-control); background: var(--color-text); color: var(--color-page); font-size: 14px; line-height: 20px; letter-spacing: 0; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 1; }
+.days li span { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); padding: 4px 12px; border-radius: var(--radius-control); background: var(--color-text); color: var(--color-page); font-size: 14px; line-height: 20px; letter-spacing: 0; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 1; }
 .days li:hover span, .days li:focus span { opacity: 1; }
 .weeks { display: flex; gap: 24px; margin-top: 8px; } .weeks span { flex: 1; }
 details summary { cursor: pointer; }

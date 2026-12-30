@@ -22,7 +22,7 @@ export default function Start() {
         <h1>American International School, Ghana</h1>
         <div className="doors">
           {DOORS.map(([to, role, line, img, alt]) => (
-            <Link key={to} to={to} className="door">{img ? <img src={img} alt={alt} /> : <Bars />}<span><b>{role}</b><small>{line}</small></span><ArrowRight size={28} aria-hidden /></Link>
+            <Link key={to} to={to} className="door">{img ? <img src={img} srcSet={`${img.replace('.webp', '-small.webp')} 640w, ${img} 1400w`} sizes="(max-width: 700px) 50vw, 33vw" alt={alt} /> : <Bars />}<span><b>{role}</b><small>{line}</small></span><ArrowRight size={28} aria-hidden /></Link>
           ))}
         </div>
         <p className="soft">A concept for AIS. The people, results and payments are invented. AI, SMS and payments are simulated. <Link to="/screens">All screens</Link> <button type="button" className="link restart" onClick={() => { startOver(); say('Back to the sample data') }}>Start the demo over</button></p>

@@ -100,5 +100,5 @@ function Frame({ view, name, src, w, h, frame }) {
     <div className="stage"><div className="device" style={{ height: Math.max(480, Math.min(844, h - 56)) }}><iframe ref={frame} name="ais-view" src={first} title={`${name}, mobile view`} /></div></div>
   )
   const scale = w / WIDE
-  return <div className="shrunk" style={{ height: h }}><iframe ref={frame} name="ais-view" src={first} title={`${name}, desktop view`} style={{ width: WIDE, height: h / scale, scale: String(scale) }} /></div>
+  return <div className="shrunk" style={{ height: h }}><iframe ref={frame} name="ais-view" src={first} title={`${name}, desktop view`} style={{ width: WIDE, height: h / scale, transform: `scale(${scale})` }} /></div>
 }

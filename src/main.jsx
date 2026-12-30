@@ -1,3 +1,4 @@
+import './older.js'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, Link, RouterProvider } from 'react-router-dom'
@@ -7,6 +8,7 @@ import { TourProvider } from './components/Tour.jsx'
 import { ToastProvider } from './components/Ui.jsx'
 import { Desk } from './components/Shell.jsx'
 import { Root } from './components/View.jsx'
+import { startOver } from './store.js'
 import Start from './pages/Start.jsx'
 import Login from './pages/Login.jsx'
 import AdminDashboard from './pages/AdminDashboard.jsx'
@@ -59,9 +61,11 @@ function Screens() {
   return <main className="main index"><h1>All screens</h1>{list('Admin', [['/login', 'Login'], ...of(ADMIN)])}{list('Finance', of(FINANCE))}{list('Teacher', of(TEACHER))}{list('Parent', [...of(PARENT), ...EXTRA])}{list('Student', of(STUDENT))}{list('Gate', of(GATE))}</main>
 }
 const Lost = () => <main className="main"><h1>This page doesn’t exist</h1><Link className="btn" style={{ alignSelf: 'start' }} to="/">Go to the start</Link></main>
+// If a screen fails, say so and offer a clean start instead of a blank page.
+const Broken = () => <main className="main"><h1>This screen didn’t open</h1><button type="button" className="btn" style={{ alignSelf: 'start' }} onClick={() => { startOver(); location.assign('/') }}>Start again</button></main>
 const App = () => <ToastProvider><TourProvider><Root /></TourProvider></ToastProvider>
 
-const router = createBrowserRouter([{ element: <App />, children: [
+const router = createBrowserRouter([{ element: <App />, errorElement: <Broken />, children: [
   { path: '/', handle: 'Start', element: <Start /> }, { path: '/login', handle: 'Login', element: <Login /> }, { path: '/screens', handle: 'All screens', element: <Screens /> },
   { element: <Desk role="admin" />, children: ADMIN }, { element: <Desk role="finance" />, children: FINANCE }, { element: <Desk role="gate" />, children: GATE }, { element: <Desk role="teacher" />, children: TEACHER }, { element: <Desk role="parent" />, children: PARENT }, { element: <Desk role="student" />, children: STUDENT },
   { path: '*', handle: 'Not found', element: <Lost /> },

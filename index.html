@@ -9,7 +9,9 @@
     <link rel="icon" href="/icon.svg" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot"><p>American International School, Ghana</p><i></i><a href="">Didn’t load. Try again</a></div></div>
+    <style>.boot { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; font: 500 20px/28px system-ui, sans-serif; text-align: center; } .boot p { margin: 0; } .boot i { width: 160px; height: 8px; border-radius: 4px; background: linear-gradient(#fff204, #fff204) 0 0 / 40% 100% no-repeat #1c6434; animation: boot 1.2s ease-in-out infinite alternate; } .boot a { display: none; color: #1c6434; } .boot[data-failed] a { display: block; } .boot[data-failed] i { display: none; } @keyframes boot { to { background-position: 100% 0; } }</style>
+    <script>addEventListener('error', function () { var b = document.querySelector('.boot'); if (b) b.setAttribute('data-failed', '') }, true)</script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
