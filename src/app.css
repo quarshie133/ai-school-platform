@@ -270,7 +270,7 @@ input[type=range] { appearance: none; width: 100%; height: 44px; margin: 0; back
 @media (max-width: 1280px) { .door img, .doorbars { height: 220px; } }
 @media (max-width: 700px) {
   .main > .offer { margin-bottom: -12px; padding: 10px 12px; gap: 10px; } .offer .btn { padding: 0 16px; } .offer .tour-icon { display: none; }
-  .till .disc { display: none; }
+  .till { align-items: stretch; } .till .disc { display: none; }
   .gatehead { gap: 12px; } .net { padding: 10px 14px; gap: 10px; } .gatework, .slip { grid-template-columns: minmax(0, 1fr); gap: 20px; } .result { order: -1; position: static; min-height: 0; padding: 16px; } .result:not([data-state]) { display: none; } .bigface { width: 132px; } .lens { height: 232px; } .heldcard { width: 156px; } .verdict h1 { font-size: 24px; line-height: 32px; } .verdict h2 { font-size: 20px; line-height: 28px; } .verdict .mark { width: 52px; height: 52px; }
   .main .btn { max-width: 100%; } .btn.small:has(> svg) { white-space: normal; line-height: 20px; } .scanner > .btn.small { height: auto; min-height: 48px; padding: 10px 20px; text-align: left; }
   .noteform { gap: 12px; } .notebody { grid-template-columns: minmax(0, 1fr); } .notetop { flex-wrap: wrap; gap: 12px; } .helper { height: calc(100vh - var(--strip) - 310px); min-height: 380px; } .helper li { margin-left: 0; } .spark { position: static; margin-bottom: 6px; } .helper .quick { flex-wrap: nowrap; }
